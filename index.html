@@ -11,8 +11,8 @@
 button,input{font:inherit}button{cursor:pointer}
 #escena{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(180deg,#07152f 0%,#102d50 48%,#527b98 78%,#d8e9ef 100%)}
 .luna{position:absolute;right:12%;top:8%;width:clamp(45px,8vw,95px);aspect-ratio:1;border-radius:50%;background:#fff6d7;box-shadow:0 0 30px 12px #fff5c077,0 0 100px #d5eaff66}
-.santa-lunar{position:absolute;z-index:2;top:8.5%;right:calc(12% - 112px);width:clamp(150px,25vw,220px);height:auto;opacity:0;pointer-events:none;filter:drop-shadow(0 1px 1px #0005);animation:paseoSanta 30s linear infinite}
-@keyframes paseoSanta{0%,76%{opacity:0;transform:translateX(-175px)}79%{opacity:1;transform:translateX(-125px)}87%{opacity:1;transform:translateX(90px)}91%,100%{opacity:0;transform:translateX(175px)}}
+.santa-lunar{position:absolute;z-index:3;top:7.5%;left:calc(88% - 150px);width:220px;max-width:62vw;height:auto;opacity:0;pointer-events:none;filter:none;animation:paseoSanta 30s linear infinite;will-change:transform,opacity}
+@keyframes paseoSanta{0%,75%{opacity:0;transform:translateX(-155px)}78%{opacity:1;transform:translateX(-115px)}87%{opacity:1;transform:translateX(115px)}91%,100%{opacity:0;transform:translateX(155px)}}
 .montana{position:absolute;bottom:20%;width:120%;height:45%;left:-10%;background:#294c70;clip-path:polygon(0 100%,0 65%,16% 20%,29% 70%,46% 8%,62% 65%,78% 24%,100% 72%,100% 100%);opacity:.85}
 .montana.lejana{bottom:24%;background:#aec8d8;opacity:.48;transform:scaleX(-1) scaleY(.8)}
 .suelo{position:absolute;bottom:0;width:100%;height:25%;background:linear-gradient(#eff8fa,#c8dfe9)}
@@ -84,7 +84,7 @@ h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3
 .unidad strong{display:block;color:#ffe39b;font:700 1.65rem system-ui;font-variant-numeric:tabular-nums}.unidad span{font:600 .64rem system-ui;letter-spacing:.08em;text-transform:uppercase}
 #santa{margin:6px auto 15px}
 .pueblo{width:100%;height:clamp(120px,24vh,225px);display:block;margin-top:18px}
-.video-pie{width:100%;height:clamp(60px,11vh,105px);object-fit:cover;display:block;border-radius:10px;border:1px solid #fff4}
+.video-pie{width:100%;height:auto;max-height:min(34vh,240px);object-fit:contain;object-position:center;display:block;margin:0 auto;border-radius:10px;border:1px solid #fff4;background:#020813}
 .compartir{max-width:760px}
 .regalo{font-size:2.6rem;display:inline-block;filter:drop-shadow(0 0 12px #ffd66b);animation:regalo 1.2s infinite}
 @keyframes regalo{50%{transform:scale(1.16) rotate(5deg)}}
@@ -135,7 +135,7 @@ h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3
 #est.on i{background:#fff}
 .titulo-led{font-family:'Mountains of Christmas',cursive;font-size:clamp(2rem,7vw,4.4rem);line-height:1.1;margin:10px auto 22px;letter-spacing:.025em;text-align:center;color:#fff;text-shadow:0 0 10px #fff5;max-width:100%}
 .titulo-led .led-char{display:inline-block;color:var(--led);text-shadow:0 0 3px #fff,0 0 8px var(--led),0 0 17px var(--led),0 0 28px var(--led);animation:letraNavidad 1.35s ease-in-out infinite alternate;animation-delay:var(--delay);padding:0 .012em}
-@keyframes letraNavidad{0%,18%{opacity:.62;filter:brightness(.8)}55%,100%{opacity:1;filter:brightness(1.55)}}
+@keyframes letraNavidad{0%,18%{opacity:.68;text-shadow:0 0 2px var(--led),0 0 5px var(--led)}55%,100%{opacity:1;text-shadow:0 0 3px #fff,0 0 8px var(--led),0 0 17px var(--led),0 0 28px var(--led)}}
 @media(max-width:540px){#arbol{top:37%;width:min(82vw,285px);bottom:7%}.bw{width:8.2em;height:8.2em}.btn{width:8.2em;height:8.2em}.btn:before{top:1.25em;left:1.25em;width:5.7em;height:5.7em}.btn:after{top:2.45em;left:2.45em;width:3.3em;height:3.3em}.btn__icon{top:calc(50% - 1.1em);left:calc(50% - 1.1em)}}
 @media(prefers-reduced-motion:reduce){#arbol,#boton,.lz.on,.titulo-led .led-char{transition:none;animation:none}}
 </style>
@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 
 <div id="escena" aria-hidden="true">
- <div class="luna"></div><svg class="santa-lunar" viewBox="0 0 150 65" aria-hidden="true"><g fill="#050505" stroke="#050505" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48q5 10 24 10h67q18 0 27-11l-5-2q-8 7-22 7H33q-13 0-18-8z"/><path d="M18 43h92l-8 8H29z"/><path d="M34 41q8-12 24-10l16 5 12-2 8 7z"/><path d="M47 31q-3-10 5-17 7-6 15 0l5 9-7 9z"/><path d="M48 19q-2-12 10-15 9-2 14 7l-7-2-5 5-7-1z"/><path d="M51 29q8 5 17 0l8 12H43z"/><path d="M44 41l-8 7m37-7 8 7"/><path d="M54 31q4 7 11 0l-2 9h-8z"/><path d="M45 47l-4 5m38-5 5 5"/></g></svg><div class="montana lejana"></div><div class="montana"></div>
+ <div class="luna"></div><svg class="santa-lunar" viewBox="0 0 220 90" aria-hidden="true"><g fill="#050505" stroke="#050505" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 64h157q-8 16-35 16H55Q28 80 18 64z"/><path d="M28 60q20-10 43-8h80q17 0 28 9l-10 8H42z"/><path d="M40 80q-12 5-18 0m18 0q-2 6-13 7m149-7q14 5 22-1"/><path d="M61 53q8-16 28-17l25 7 18-2 13 12z"/><path d="M75 37q-7-15 4-25 10-9 21 0l8 15-8 11z"/><path d="M77 17q-4-13 9-17 13-3 19 10l-9-3-7 7-9-2z"/><path d="M77 30q13 7 27-1l14 25H68z"/><path d="M70 53l-9 8m54-8 9 8"/><path d="M82 38q7 8 15 0l-2 12H84z"/><path d="M73 62l-6 6m52-6 7 6"/></g></svg><div class="montana lejana"></div><div class="montana"></div>
  <div class="arbol-fondo a1"></div><div class="arbol-fondo a2"></div><div class="arbol-fondo a3"></div>
  <div class="cabana"><div class="chimenea"></div><div class="ventana-cabana"></div><div class="puerta"></div></div>
  <div class="suelo"></div><canvas id="nieve"></canvas>
