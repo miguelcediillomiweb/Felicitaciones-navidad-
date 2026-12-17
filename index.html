@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Noche de Navidad</title>
+<meta name="description" content="Escena navideña animada: cielo nocturno con estrellas que parpadean y nieve cayendo sobre un pueblo con ventanas encendidas y pinos.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root {
+  --noche: #0b1236;
+  --noche2: #1d2a6b;
+  --nieve: #f4f8ff;
+  --rojo: #d62839;
+  --ambar: #ffc857;
+  --pino: #14452f;
+  box-sizing: border-box;
+}
+*, *::before, *::after { box-sizing: inherit; }
+html, body { height: 100%; margin: 0; }
+body {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: linear-gradient(#050a24, var(--noche) 45%, var(--noche2));
+  overflow: hidden;
+  font-family: Nunito, system-ui, sans-serif;
+  color: var(--nieve);
+}
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+.pueblo { position: fixed; left: 0; bottom: 0; width: 100%; height: 38%; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<svg class="pueblo" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <g fill="#0a1a2e">
+    <path d="M0 300V170l60-60 60 60V300z"/><path d="M200 300V150l70-70 70 70V300z"/>
+    <path d="M430 300V180l55-55 55 55V300z"/><path d="M620 300V160l65-65 65 65V300z"/>
+  </g>
+  <g fill="#f4f8ff">
+    <path d="M-6 172l66-66 66 66-12 0-54-54-54 54z"/><path d="M194 152l76-76 76 76-12 0-64-64-64 64z"/>
+    <path d="M424 182l61-61 61 61-12 0-49-49-49 49z"/><path d="M614 162l71-71 71 71-12 0-59-59-59 59z"/>
+  </g>
+  <g fill="#ffc857">
+    <rect x="30" y="200" width="22" height="26" rx="2"/><rect x="75" y="200" width="22" height="26" rx="2"/>
+    <rect x="235" y="190" width="24" height="28" rx="2"/><rect x="285" y="230" width="24" height="28" rx="2"/>
+    <rect x="460" y="212" width="22" height="26" rx="2"/><rect x="655" y="195" width="24" height="28" rx="2"/>
+    <rect x="705" y="235" width="22" height="26" rx="2"/>
+  </g>
+  <g fill="#14452f"><path d="M365 300l30-90 30 90z"/><path d="M540 300l24-70 24 70z"/><path d="M150 300l22-60 22 60z"/></g>
+  <path d="M0 270q200-24 400-6t400-12V300H0z" fill="#f4f8ff"/>
+</svg>
+
+<script>
+const $ = id => document.getElementById(id);
+const c = $("c"), x = c.getContext("2d");
+let W, H, nieve = [], est = [];
+
+function ajusta() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth;
+  H = window.innerHeight;
+  c.width = Math.round(W * dpr);
+  c.height = Math.round(H * dpr);
+  x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  est = Array.from({length: 90}, () => ({
+    x: Math.random() * W, y: Math.random() * H * .6,
+    r: Math.random() * 1.4 + .3, f: Math.random() * 6
+  }));
+  nieve = Array.from({length: Math.min(140, Math.ceil(W / 6))}, () => ({
+    x: Math.random() * W, y: Math.random() * H,
+    r: Math.random() * 2.6 + .8, v: Math.random() * .9 + .4,
+    o: Math.random() * 6
+  }));
+}
+window.addEventListener("resize", ajusta, {passive: true});
+ajusta();
+
+let t = 0;
+(function dibuja() {
+  t += .02;
+  x.clearRect(0, 0, W, H);
+  x.fillStyle = "#fff";
+  for (const e of est) {
+    x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t + e.f));
+    x.beginPath(); x.arc(e.x, e.y, e.r, 0, Math.PI * 2); x.fill();
+  }
+  x.globalAlpha = .85;
+  for (const n of nieve) {
+    n.y += n.v;
+    n.x += Math.sin(t + n.o) * .4;
+    if (n.y > H) { n.y = -5; n.x = Math.random() * W; }
+    x.beginPath(); x.arc(n.x, n.y, n.r, 0, Math.PI * 2); x.fill();
+  }
+  x.globalAlpha = 1;
+  requestAnimationFrame(dibuja);
+})();
+</script>
+</body>
+</html>
