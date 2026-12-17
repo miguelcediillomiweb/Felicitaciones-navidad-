@@ -65,6 +65,35 @@ main{position:relative;z-index:1;text-align:center;padding:30px 16px 0;min-heigh
 @keyframes apaga{0%{transform:scaleY(1);opacity:1}65%{transform:scaleY(.012);opacity:1}100%{transform:scaleY(.012) scaleX(0);opacity:0}}
 .tv-punto{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;box-shadow:0 0 10px 4px #fff;animation:punto .3s .8s forwards}
 @keyframes punto{to{opacity:0;transform:scale(.1)}}
+
+/* Personalización, reproducción y sección para compartir */
+.video-principal{width:100%;max-width:1120px;transition:transform .45s ease,box-shadow .45s ease;border-radius:16px}
+.video-principal.reproduciendo{transform:scale(1.025);box-shadow:0 20px 55px #000b,0 0 25px #f4d78b55}
+.video-principal video{object-fit:contain}
+.contador{gap:7px;margin:12px auto 9px;transform:scale(.88);transform-origin:top center}
+.unidad{min-width:65px;padding:7px 9px;background:#06152d9c;backdrop-filter:blur(5px)}
+.unidad strong{font-size:1.35rem}
+.unidad span{font-size:.65rem}
+#mensaje{max-width:900px}
+.compartir{position:relative;z-index:4;width:min(94%,760px);margin:22px auto 14px;padding:18px 16px 16px;border:1px solid #f5d58b99;border-radius:20px;background:linear-gradient(145deg,#071a30eF,#123a36eF);box-shadow:0 14px 40px #0008;text-align:center}
+.regalo{display:inline-block;font-size:2.4rem;filter:drop-shadow(0 0 10px #ffd66b);animation:regaloPulsa 1.25s ease-in-out infinite}
+@keyframes regaloPulsa{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.13) rotate(4deg)}}
+.compartir h2{font-family:Georgia,serif;color:#ffe6a8;font-size:clamp(1.2rem,4vw,1.65rem);margin:5px 0}
+.compartir p{margin:7px 0 12px;color:#f4f7ff}
+.boton-compartir{border:0;border-radius:999px;padding:12px 19px;background:linear-gradient(135deg,#168653,#075232);color:white;font-weight:800;font-size:.98rem;box-shadow:0 7px 18px #0005;cursor:pointer}
+.form-compartir{display:none;margin:14px auto 0;max-width:420px;text-align:left}
+.form-compartir.visible{display:block}
+.form-compartir label{display:block;color:#ffe6a8;font-weight:700;margin-bottom:7px}
+.form-compartir input{width:100%;padding:13px 14px;border-radius:11px;border:1px solid #ffffff66;background:#ffffff12;color:#fff;font-size:1rem;outline:none}
+.form-compartir input::placeholder{color:#c4d0df}
+.acciones-compartir{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.acciones-compartir a,.acciones-compartir button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:45px;border:0;border-radius:11px;padding:10px;background:#168653;color:#fff;font-weight:800;text-decoration:none;font-size:.9rem;cursor:pointer}
+.acciones-compartir button{background:#284e87}
+#estadoCompartir{min-height:1.2em;margin:8px 0 0;color:#ffe6a8;font-size:.82rem}
+.pie-autor{position:relative;z-index:4;text-align:center;padding:12px 12px 24px;color:#fff1cc;font-size:.9rem;text-shadow:0 2px 7px #000;line-height:1.6}
+.pie-autor strong{color:#fff}
+@media(max-width:480px){.video-principal{width:100%;border-radius:12px}.video-principal.reproduciendo{transform:scale(1.01)}.contador{transform:scale(.82);margin-bottom:0}.acciones-compartir{grid-template-columns:1fr}.compartir{padding:16px 13px}}
+
 @media(min-width:850px){main{padding-top:22px}.pueblo{height:230px}}
 </style>
 </head>
@@ -88,7 +117,7 @@ main{position:relative;z-index:1;text-align:center;padding:30px 16px 0;min-heigh
 </section>
 
 <main>
- <div class="mensaje" id="mensaje">Que la magia de la Navidad ilumine tu hogar. 🎄✨</div>
+ <div class="mensaje" id="mensaje">¡Feliz Navidad y familia! Te deseo que tengas una bonita Navidad y un feliz Año Nuevo 2027. 🎄✨</div>
  <button class="boton-navidad" id="verVideo">🎁 Feliz Navidad, presiona aquí 🎁</button>
  <div class="video-principal">
   <video id="principal" controls playsinline preload="none" hidden><source src="videos/video%203.mp4" type="video/mp4"></video>
@@ -112,6 +141,26 @@ main{position:relative;z-index:1;text-align:center;padding:30px 16px 0;min-heigh
  <path d="M0 270q200-24 400-6t400-12V300H0z" fill="#f4f8ff"/>
 </svg>
 <video class="video-pie" autoplay muted loop playsinline aria-label="Video decorativo navideño inferior"><source src="videos/video%202.mp4" type="video/mp4"></video>
+<section class="compartir" aria-label="Compartir tarjeta navideña">
+ <div class="regalo" aria-hidden="true">🎁</div>
+ <h2>¿Te gustó esta tarjeta?</h2>
+ <p>¡Envía esta tarjeta a alguien más y comparte la alegría de la Navidad! ✨</p>
+ <button class="boton-compartir" id="mostrarCompartir">🎁 Enviar esta tarjeta a alguien más</button>
+ <div class="form-compartir" id="formCompartir">
+  <label for="nombreDestinatario">¿A qué persona va dirigida?</label>
+  <input id="nombreDestinatario" type="text" maxlength="50" placeholder="Escribe su nombre, por ejemplo: Vanessa" autocomplete="given-name">
+  <div class="acciones-compartir">
+   <a id="enviarWhatsApp" href="#" target="_blank" rel="noopener">💬 Enviar por WhatsApp</a>
+   <button type="button" id="copiarEnlace">🔗 Copiar enlace</button>
+  </div>
+  <p id="estadoCompartir" aria-live="polite"></p>
+ </div>
+</section>
+<footer class="pie-autor" id="pieAutor">
+ <div>Hecho con todo el 💓</div>
+ <div>Te deseamos felices fiestas 🎄✨🎅</div>
+ <div id="creditoAutor">Creado por profesora Beatriz Ayala y Escuela Rafael Ramírez.</div>
+</footer>
 
 <div class="modal" id="modalSanta" role="dialog" aria-modal="true" aria-label="Viaje de Santa Claus">
  <div class="modal-caja">
@@ -130,6 +179,21 @@ main{position:relative;z-index:1;text-align:center;padding:30px 16px 0;min-heigh
 
 <script>
 const $=id=>document.getElementById(id);
+// El enlace original define la autoría: ?autor=escuela o ?autor=miguel.
+const parametros=new URLSearchParams(location.search);
+const autor=(parametros.get("autor")||"escuela").toLowerCase()==="miguel"?"miguel":"escuela";
+const destinatario=(parametros.get("para")||parametros.get("persona")||"").trim();
+const nombreBonito=s=>s.replace(/\s+/g," ").trim().replace(/(^|\\s)\\p{L}/gu,m=>m.toUpperCase());
+const nombreVisible=destinatario?nombreBonito(destinatario):"";
+if(nombreVisible){$("mensaje").textContent=`¡Feliz Navidad, ${nombreVisible} y familia! Te deseo que tengan una bonita Navidad y un feliz Año Nuevo 2027. 🎄✨`;}
+$("creditoAutor").textContent=autor==="miguel"?"Creado por Miguel Cedillo, Ruta 5105.":"Creado por profesora Beatriz Ayala y Escuela Rafael Ramírez.";
+const botonCompartir=$("mostrarCompartir"),formCompartir=$("formCompartir"),campoNombre=$("nombreDestinatario"),linkWhatsApp=$("enviarWhatsApp"),copiar=$("copiarEnlace");
+botonCompartir.addEventListener("click",()=>{formCompartir.classList.toggle("visible");if(formCompartir.classList.contains("visible"))campoNombre.focus()});
+function crearEnlace(){const n=campoNombre.value.replace(/\\s+/g," ").trim();if(!n){$("estadoCompartir").textContent="Escribe primero el nombre de la persona.";campoNombre.focus();return null;}const u=new URL(location.href);u.search="";u.searchParams.set("para",n);u.searchParams.set("autor",autor);return {url:u.toString(),nombre:n};}
+campoNombre.addEventListener("input",()=>{const d=crearEnlaceSilencioso();if(d)linkWhatsApp.href="https://wa.me/?text="+encodeURIComponent(`¡Hola! Te comparto esta tarjeta de Navidad para ti, ${d.nombre}. 🎄✨ ${d.url}`)});
+function crearEnlaceSilencioso(){const n=campoNombre.value.replace(/\\s+/g," ").trim();if(!n)return null;const u=new URL(location.href);u.search="";u.searchParams.set("para",n);u.searchParams.set("autor",autor);return {url:u.toString(),nombre:n};}
+linkWhatsApp.addEventListener("click",e=>{const d=crearEnlace();if(!d){e.preventDefault();return;}linkWhatsApp.href="https://wa.me/?text="+encodeURIComponent(`¡Hola! Te comparto esta tarjeta de Navidad para ti, ${d.nombre}. 🎄✨ ${d.url}`);});
+copiar.addEventListener("click",async()=>{const d=crearEnlace();if(!d)return;try{await navigator.clipboard.writeText(d.url);$("estadoCompartir").textContent="¡Enlace copiado! Ahora pégalo en el chat de WhatsApp."; }catch(e){$("estadoCompartir").textContent="No se pudo copiar automáticamente. Mantén presionado el enlace de WhatsApp o vuelve a intentarlo.";}});
 const colores=["#ff4242","#ffd447","#36d9ff","#ff65d4","#75ff8a","#fff"];
 $("encender").addEventListener("click",()=>{
  const arbol=$("arbol");arbol.classList.add("encendido");
@@ -138,7 +202,7 @@ $("encender").addEventListener("click",()=>{
  setTimeout(()=>$("inicio").classList.add("oculta"),3900);
 });
 $("verVideo").addEventListener("click",()=>{
- const v=$("principal");v.hidden=false;$("avisoVideo").hidden=true;v.play().catch(()=>{});
+ const v=$("principal");v.hidden=false;$("avisoVideo").hidden=true;v.closest(".video-principal").classList.add("reproduciendo");v.play().catch(()=>{});
 });
 $("abrirSanta").addEventListener("click",()=>$("modalSanta").classList.add("abierto"));
 $("cerrarSanta").addEventListener("click",()=>$("modalSanta").classList.remove("abierto"));
