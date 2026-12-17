@@ -2,99 +2,160 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Noche de Navidad</title>
-<meta name="description" content="Escena navideña animada: cielo nocturno con estrellas que parpadean y nieve cayendo sobre un pueblo con ventanas encendidas y pinos.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07152c">
+<title>Felicitaciones de Navidad 2026</title>
 <style>
-:root {
-  --noche: #0b1236;
-  --noche2: #1d2a6b;
-  --nieve: #f4f8ff;
-  --rojo: #d62839;
-  --ambar: #ffc857;
-  --pino: #14452f;
-  box-sizing: border-box;
-}
-*, *::before, *::after { box-sizing: inherit; }
-html, body { height: 100%; margin: 0; }
-body {
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-  background: linear-gradient(#050a24, var(--noche) 45%, var(--noche2));
-  overflow: hidden;
-  font-family: Nunito, system-ui, sans-serif;
-  color: var(--nieve);
-}
-canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
-.pueblo { position: fixed; left: 0; bottom: 0; width: 100%; height: 38%; }
+:root{--snow:#f7fbff;--gold:#ffd66b;--red:#d92f45;--green:#16734d}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--snow)}
+body{min-height:100vh;background:linear-gradient(180deg,#06132c,#142b58 65%,#07152b);overflow-x:hidden}
+#fondo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(5px) brightness(.42) saturate(1.2);transform:scale(1.05);z-index:-3}
+.sombra{position:fixed;inset:0;background:linear-gradient(180deg,#06132c55,#08152b99);z-index:-2;pointer-events:none}
+#cielo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.pantalla-inicio{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at center,#17376adf,#06132cf5)}
+.pantalla-inicio.oculta{display:none}
+.intro{width:min(92vw,520px)}
+.intro h1{font-size:clamp(2rem,8vw,4rem);line-height:1.05;letter-spacing:.09em;margin:0 0 22px;text-shadow:0 0 22px #72caff}
+.arbol{height:245px;width:190px;margin:0 auto 18px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0}
+.arbol:before{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-left:90px solid transparent;border-right:90px solid transparent;border-bottom:220px solid #0b442f;filter:drop-shadow(0 0 10px #0008)}
+.arbol:after{content:"";position:absolute;bottom:0;left:calc(50% - 12px);width:24px;height:37px;background:#80502f;z-index:0}
+.fila{position:relative;z-index:1;height:31px;display:flex;justify-content:center;gap:12px;align-items:center}
+.fila:nth-child(1){width:36px}.fila:nth-child(2){width:76px}.fila:nth-child(3){width:112px}.fila:nth-child(4){width:150px}.fila:nth-child(5){width:184px}
+.led{width:11px;height:11px;border-radius:50%;background:#263c3a;box-shadow:0 0 2px #000;opacity:.22}
+.arbol.encendido .led{animation:prende .55s ease-out forwards;animation-delay:var(--d)}
+@keyframes prende{to{opacity:1;background:var(--color);box-shadow:0 0 7px var(--color),0 0 17px var(--color),0 0 28px var(--color)}}
+.estrella{position:absolute;top:-8px;z-index:2;color:#607080;font-size:35px;opacity:.25}
+.arbol.encendido .estrella{animation:estrella 1s 2.7s forwards}
+@keyframes estrella{to{opacity:1;color:white;text-shadow:0 0 9px white,0 0 22px white,0 0 40px #bdeaff;transform:scale(1.3)}}
+.boton-navidad,.boton-santa,.salir{border:0;border-radius:999px;padding:14px 22px;font-size:1rem;font-weight:800;cursor:pointer;color:white;background:linear-gradient(135deg,#d52b43,#a7142c);box-shadow:0 8px 24px #0005}
+.boton-navidad:active,.boton-santa:active,.salir:active{transform:scale(.98)}
+main{position:relative;z-index:1;text-align:center;padding:30px 16px 0;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.mensaje{font-family:Georgia,serif;font-size:clamp(1.25rem,4vw,2rem);font-weight:bold;color:#fff4cc;text-shadow:0 2px 12px #000,0 0 18px #e7a93c;max-width:850px;margin:10px auto 20px}
+.boton-navidad{background:linear-gradient(135deg,#168653,#075232);border:1px solid #b9f1d2;margin-bottom:15px}
+.video-principal{width:min(92vw,760px);aspect-ratio:16/9;background:#081426;border:2px solid #f4d78b;border-radius:18px;overflow:hidden;box-shadow:0 15px 45px #0008;display:grid;place-items:center}
+.video-principal video{width:100%;height:100%;object-fit:contain;background:#02050b}
+.video-placeholder{padding:20px;color:#dbeaff;font-size:.95rem}
+.contador{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:17px auto 12px}
+.unidad{min-width:72px;padding:10px 12px;border:1px solid #ffffff44;border-radius:13px;background:#06152dbb;box-shadow:0 6px 18px #0003}
+.unidad strong{display:block;font-size:1.6rem;color:#ffe39b;font-variant-numeric:tabular-nums}
+.unidad span{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+.boton-santa{background:linear-gradient(135deg,#254f9a,#122b65);border:1px solid #b8d8ff;margin:5px auto 18px}
+.pueblo{position:relative;z-index:2;display:block;width:100%;height:clamp(150px,30vh,280px);margin-top:auto;pointer-events:none}
+.video-pie{width:100%;height:clamp(60px,12vh,115px);display:block;object-fit:cover;background:#07152b;position:relative;z-index:1}
+.salir-wrap{position:relative;z-index:5;text-align:center;margin:10px auto 14px}
+.salir{background:linear-gradient(135deg,#8c2036,#4b1023);border:1px solid #ffd9df}
+.modal{position:fixed;inset:0;background:#020817ed;z-index:50;display:none;place-items:center;padding:14px}
+.modal.abierto{display:grid}
+.modal-caja{width:min(100%,920px);background:#081a34;border:1px solid #e8d18d;border-radius:18px;padding:12px;box-shadow:0 20px 70px #000b}
+.modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 5px 12px}
+.modal-top h2{font-family:Georgia,serif;color:#ffe6a8;font-size:1.2rem;margin:0}
+.cerrar{border:0;border-radius:50%;width:38px;height:38px;background:#a92338;color:white;font-size:1.3rem;cursor:pointer}
+.mapa{width:100%;height:min(68vh,620px);border:0;border-radius:12px;background:#0c1b31}
+.despedida{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 50% 45%,#174b45,#07152e 72%);display:none;place-items:center;text-align:center;padding:24px;overflow:hidden}
+.despedida.activa{display:grid}
+.despedida-contenido{position:relative;z-index:2;max-width:720px;animation:aparece .8s ease both}
+.despedida h2{font-family:Georgia,serif;font-size:clamp(2rem,8vw,4rem);color:#ffe7a1;text-shadow:0 0 22px #e6a83d;margin:0 0 18px}
+.despedida p{font-size:clamp(1.05rem,3.8vw,1.5rem);line-height:1.6}
+.copito{position:absolute;top:-12vh;animation:cae linear forwards;pointer-events:none}
+@keyframes cae{to{transform:translate3d(var(--x),115vh,0) rotate(540deg)}}
+@keyframes aparece{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.tv{position:fixed;inset:0;background:#000;z-index:100;display:none;align-items:center;justify-content:center}
+.tv.activa{display:flex}
+.tv-linea{width:100%;height:2px;background:#fff;box-shadow:0 0 15px 4px #fff;animation:apaga .85s ease-in forwards}
+@keyframes apaga{0%{transform:scaleY(1);opacity:1}65%{transform:scaleY(2px);opacity:1}100%{transform:scaleY(0);width:0;opacity:0}}
+.tv-punto{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;box-shadow:0 0 10px 4px #fff;animation:punto .3s .8s forwards}
+@keyframes punto{to{opacity:0;transform:scale(.1)}}
+@media(min-width:850px){main{padding-top:22px}.pueblo{height:230px}}
 </style>
 </head>
 <body>
-<canvas id="c" aria-hidden="true"></canvas>
+<video id="fondo" autoplay muted loop playsinline aria-hidden="true"><source src="videos/video1.mp4" type="video/mp4"></video>
+<div class="sombra"></div><canvas id="cielo"></canvas>
+
+<section class="pantalla-inicio" id="inicio">
+ <div class="intro">
+  <h1>ENCIENDE LA NAVIDAD</h1>
+  <div class="arbol" id="arbol" aria-label="Árbol navideño apagado">
+   <span class="estrella">★</span>
+   <div class="fila"><i class="led"></i></div>
+   <div class="fila"><i class="led"></i><i class="led"></i></div>
+   <div class="fila"><i class="led"></i><i class="led"></i><i class="led"></i></div>
+   <div class="fila"><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i></div>
+   <div class="fila"><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i></div>
+  </div>
+  <button class="boton-navidad" id="encender">✨ Encender árbol ✨</button>
+ </div>
+</section>
+
+<main>
+ <div class="mensaje" id="mensaje">Que la magia de la Navidad ilumine tu hogar. 🎄✨</div>
+ <button class="boton-navidad" id="verVideo">🎁 Feliz Navidad, presiona aquí 🎁</button>
+ <div class="video-principal">
+  <video id="principal" controls playsinline preload="none" hidden><source src="videos/video3.mp4" type="video/mp4"></video>
+  <div class="video-placeholder" id="avisoVideo">🎄 Aquí aparecerá tu felicitación navideña. El video se reproducirá cuando presiones el botón. 🎅</div>
+ </div>
+ <div class="contador" aria-label="Cuenta regresiva para Navidad">
+  <div class="unidad"><strong id="dias">000</strong><span>Días</span></div>
+  <div class="unidad"><strong id="horas">00</strong><span>Horas</span></div>
+  <div class="unidad"><strong id="minutos">00</strong><span>Minutos</span></div>
+  <div class="unidad"><strong id="segundos">00</strong><span>Segundos</span></div>
+ </div>
+ <button class="boton-santa" id="abrirSanta">🎅 ¿Quieres ver dónde va Santa con tu regalo? 🎁</button>
+ <div class="salir-wrap"><button class="salir" id="salir">🚪 Salir de la web 🎄</button></div>
+</main>
 
 <svg class="pueblo" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <g fill="#0a1a2e">
-    <path d="M0 300V170l60-60 60 60V300z"/><path d="M200 300V150l70-70 70 70V300z"/>
-    <path d="M430 300V180l55-55 55 55V300z"/><path d="M620 300V160l65-65 65 65V300z"/>
-  </g>
-  <g fill="#f4f8ff">
-    <path d="M-6 172l66-66 66 66-12 0-54-54-54 54z"/><path d="M194 152l76-76 76 76-12 0-64-64-64 64z"/>
-    <path d="M424 182l61-61 61 61-12 0-49-49-49 49z"/><path d="M614 162l71-71 71 71-12 0-59-59-59 59z"/>
-  </g>
-  <g fill="#ffc857">
-    <rect x="30" y="200" width="22" height="26" rx="2"/><rect x="75" y="200" width="22" height="26" rx="2"/>
-    <rect x="235" y="190" width="24" height="28" rx="2"/><rect x="285" y="230" width="24" height="28" rx="2"/>
-    <rect x="460" y="212" width="22" height="26" rx="2"/><rect x="655" y="195" width="24" height="28" rx="2"/>
-    <rect x="705" y="235" width="22" height="26" rx="2"/>
-  </g>
-  <g fill="#14452f"><path d="M365 300l30-90 30 90z"/><path d="M540 300l24-70 24 70z"/><path d="M150 300l22-60 22 60z"/></g>
-  <path d="M0 270q200-24 400-6t400-12V300H0z" fill="#f4f8ff"/>
+ <g fill="#102b45"><path d="M0 300V170l60-60 60 60V300z"/><path d="M200 300V150l70-70 70 70V300z"/><path d="M430 300V180l55-55 55 55V300z"/><path d="M620 300V160l65-65 65 65V300z"/></g>
+ <g fill="#e7f2ff"><path d="M-6 172l66-66 66 66-12 0-54-54-54 54z"/><path d="M194 152l76-76 76 76-12 0-64-64-64 64z"/><path d="M424 182l61-61 61 61-12 0-49-49-49 49z"/><path d="M614 162l71-71 71 71-12 0-59-59-59 59z"/></g>
+ <g fill="#ffd36c"><rect x="30" y="200" width="22" height="26" rx="2"/><rect x="75" y="200" width="22" height="26" rx="2"/><rect x="235" y="190" width="24" height="28" rx="2"/><rect x="285" y="230" width="24" height="28" rx="2"/><rect x="460" y="212" width="22" height="26" rx="2"/><rect x="655" y="195" width="24" height="28" rx="2"/><rect x="705" y="235" width="22" height="26" rx="2"/></g>
+ <g fill="#126044"><path d="M365 300l30-90 30 90z"/><path d="M540 300l24-70 24 70z"/><path d="M150 300l22-60 22 60z"/></g>
+ <path d="M0 270q200-24 400-6t400-12V300H0z" fill="#f4f8ff"/>
 </svg>
+<video class="video-pie" autoplay muted loop playsinline aria-label="Video decorativo navideño inferior"><source src="videos/video2.mp4" type="video/mp4"></video>
+
+<div class="modal" id="modalSanta" role="dialog" aria-modal="true" aria-label="Viaje de Santa Claus">
+ <div class="modal-caja">
+  <div class="modal-top"><h2>🎅 El viaje de Santa Claus 🎄</h2><button class="cerrar" id="cerrarSanta" aria-label="Cerrar">×</button></div>
+  <iframe class="mapa" src="https://www.noradsanta.org/embed.html" title="Mapa del recorrido de Santa Claus" allowfullscreen loading="lazy"></iframe>
+ </div>
+</div>
+<section class="despedida" id="despedida">
+ <div class="despedida-contenido">
+  <h2>¡Que la magia nunca termine! 🎄</h2>
+  <p>Gracias por compartir esta Navidad con nosotros. Que en tu hogar nunca falten el amor, la alegría, la salud y la ilusión. ¡Felices fiestas! 🎁⭐❤️</p>
+  <div style="font-size:2rem">🎅 🎄 🦌 🎁 ❄️ ⭐ 🔔 ⛄</div>
+ </div>
+</section>
+<div class="tv" id="tv"><div class="tv-linea"></div><div class="tv-punto"></div></div>
 
 <script>
-const $ = id => document.getElementById(id);
-const c = $("c"), x = c.getContext("2d");
-let W, H, nieve = [], est = [];
-
-function ajusta() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  W = window.innerWidth;
-  H = window.innerHeight;
-  c.width = Math.round(W * dpr);
-  c.height = Math.round(H * dpr);
-  x.setTransform(dpr, 0, 0, dpr, 0, 0);
-  est = Array.from({length: 90}, () => ({
-    x: Math.random() * W, y: Math.random() * H * .6,
-    r: Math.random() * 1.4 + .3, f: Math.random() * 6
-  }));
-  nieve = Array.from({length: Math.min(140, Math.ceil(W / 6))}, () => ({
-    x: Math.random() * W, y: Math.random() * H,
-    r: Math.random() * 2.6 + .8, v: Math.random() * .9 + .4,
-    o: Math.random() * 6
-  }));
-}
-window.addEventListener("resize", ajusta, {passive: true});
-ajusta();
-
-let t = 0;
-(function dibuja() {
-  t += .02;
-  x.clearRect(0, 0, W, H);
-  x.fillStyle = "#fff";
-  for (const e of est) {
-    x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t + e.f));
-    x.beginPath(); x.arc(e.x, e.y, e.r, 0, Math.PI * 2); x.fill();
-  }
-  x.globalAlpha = .85;
-  for (const n of nieve) {
-    n.y += n.v;
-    n.x += Math.sin(t + n.o) * .4;
-    if (n.y > H) { n.y = -5; n.x = Math.random() * W; }
-    x.beginPath(); x.arc(n.x, n.y, n.r, 0, Math.PI * 2); x.fill();
-  }
-  x.globalAlpha = 1;
-  requestAnimationFrame(dibuja);
-})();
+const $=id=>document.getElementById(id);
+const colores=["#ff4242","#ffd447","#36d9ff","#ff65d4","#75ff8a","#fff"];
+$("encender").addEventListener("click",()=>{
+ const arbol=$("arbol");arbol.classList.add("encendido");
+ arbol.querySelectorAll(".led").forEach((led,i)=>{led.style.setProperty("--color",colores[i%colores.length]);led.style.setProperty("--d",(i*.13)+"s")});
+ $("encender").disabled=true;$("encender").textContent="✨ ¡Feliz Navidad! ✨";
+ setTimeout(()=>$("inicio").classList.add("oculta"),3900);
+});
+$("verVideo").addEventListener("click",()=>{
+ const v=$("principal");v.hidden=false;$("avisoVideo").hidden=true;v.play().catch(()=>{});
+});
+$("abrirSanta").addEventListener("click",()=>$("modalSanta").classList.add("abierto"));
+$("cerrarSanta").addEventListener("click",()=>$("modalSanta").classList.remove("abierto"));
+$("modalSanta").addEventListener("click",e=>{if(e.target===$("modalSanta"))$("modalSanta").classList.remove("abierto")});
+const fin=new Date("2026-12-24T00:00:00-06:00").getTime();
+function cuenta(){let d=Math.max(0,fin-Date.now());$("dias").textContent=String(Math.floor(d/86400000)).padStart(3,"0");$("horas").textContent=String(Math.floor(d%86400000/3600000)).padStart(2,"0");$("minutos").textContent=String(Math.floor(d%3600000/60000)).padStart(2,"0");$("segundos").textContent=String(Math.floor(d%60000/1000)).padStart(2,"0")}
+cuenta();setInterval(cuenta,1000);
+$("salir").addEventListener("click",()=>{
+ $("despedida").classList.add("activa");
+ const emojis=["❄️","🎁","🎄","⭐","⛄","🔔","🎅","🦌","✨"];
+ for(let i=0;i<65;i++){const e=document.createElement("span");e.className="copito";e.textContent=emojis[Math.floor(Math.random()*emojis.length)];e.style.left=Math.random()*100+"%";e.style.fontSize=(18+Math.random()*25)+"px";e.style.animationDuration=(3+Math.random()*4)+"s";e.style.animationDelay=(Math.random()*2)+"s";e.style.setProperty("--x",(Math.random()*160-80)+"px");$("despedida").appendChild(e)}
+ setTimeout(()=>{$("despedida").style.display="none";$("tv").classList.add("activa");document.body.style.background="#000";document.body.innerHTML='<div style="position:fixed;inset:0;background:#000"></div>'},6000);
+});
+const c=document.createElement("canvas");c.id="nieve";c.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none";document.body.appendChild(c);
+const ctx=c.getContext("2d");let flakes=[],w,h;
+function resize(){w=c.width=innerWidth;h=c.height=innerHeight;flakes=Array.from({length:100},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+1,s:Math.random()*.8+.35}))}
+addEventListener("resize",resize);resize();
+function snow(){ctx.clearRect(0,0,w,h);ctx.fillStyle="#fff";for(const f of flakes){ctx.globalAlpha=.75;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=Math.sin(f.y*.01)*.3;if(f.y>h){f.y=-5;f.x=Math.random()*w}}ctx.globalAlpha=1;requestAnimationFrame(snow)}snow();
 </script>
-</body>
-</html>
+</body></html>
