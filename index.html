@@ -1,261 +1,218 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07152c">
-<title>Felicitaciones de Navidad 2026</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091a35"><title>Una Navidad para ti 🎄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--snow:#f7fbff;--gold:#ffd66b;--red:#d92f45;--green:#16734d}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--snow)}
-body{min-height:100vh;background:linear-gradient(180deg,#06132c,#142b58 65%,#07152b);overflow-x:hidden}
-#fondo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(5px) brightness(.42) saturate(1.2);transform:scale(1.05);z-index:-3}
-.sombra{position:fixed;inset:0;background:linear-gradient(180deg,#06132c55,#08152b99);z-index:-2;pointer-events:none}
-#cielo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.pantalla-inicio{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at center,#17376adf,#06132cf5)}
-.pantalla-inicio.oculta{display:none}
-.intro{width:min(92vw,520px)}
-.intro h1{font-size:clamp(2rem,8vw,4rem);line-height:1.05;letter-spacing:.09em;margin:0 0 22px;text-shadow:0 0 22px #72caff}
-.arbol{height:245px;width:190px;margin:0 auto 18px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0}
-.arbol:before{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-left:90px solid transparent;border-right:90px solid transparent;border-bottom:220px solid #0b442f;filter:drop-shadow(0 0 10px #0008)}
-.arbol:after{content:"";position:absolute;bottom:0;left:calc(50% - 12px);width:24px;height:37px;background:#80502f;z-index:0}
-.fila{position:relative;z-index:1;height:31px;display:flex;justify-content:center;gap:12px;align-items:center}
-.fila:nth-child(1){width:36px}.fila:nth-child(2){width:76px}.fila:nth-child(3){width:112px}.fila:nth-child(4){width:150px}.fila:nth-child(5){width:184px}
-.led{width:11px;height:11px;border-radius:50%;background:#263c3a;box-shadow:0 0 2px #000;opacity:.22}
-.arbol.encendido .led{animation:prende .55s ease-out forwards;animation-delay:var(--d)}
-@keyframes prende{to{opacity:1;background:var(--color);box-shadow:0 0 7px var(--color),0 0 17px var(--color),0 0 28px var(--color)}}
-.estrella{position:absolute;top:-8px;z-index:2;color:#607080;font-size:35px;opacity:.25}
-.arbol.encendido .estrella{animation:estrella 1s 2.7s forwards}
-@keyframes estrella{to{opacity:1;color:white;text-shadow:0 0 9px white,0 0 22px white,0 0 40px #bdeaff;transform:scale(1.3)}}
-.boton-navidad,.boton-santa,.salir{border:0;border-radius:999px;padding:14px 22px;font-size:1rem;font-weight:800;cursor:pointer;color:white;background:linear-gradient(135deg,#d52b43,#a7142c);box-shadow:0 8px 24px #0005}
-.boton-navidad:active,.boton-santa:active,.salir:active{transform:scale(.98)}
-main{position:relative;z-index:1;text-align:center;padding:30px 16px 0;min-height:100vh;display:flex;flex-direction:column;align-items:center}
-.mensaje{font-family:Georgia,serif;font-size:clamp(1.25rem,4vw,2rem);font-weight:bold;color:#fff4cc;text-shadow:0 2px 12px #000,0 0 18px #e7a93c;max-width:850px;margin:10px auto 20px}
-.boton-navidad{background:linear-gradient(135deg,#168653,#075232);border:1px solid #b9f1d2;margin-bottom:15px}
-.video-principal{width:min(92vw,760px);aspect-ratio:16/9;background:#081426;border:2px solid #f4d78b;border-radius:18px;overflow:hidden;box-shadow:0 15px 45px #0008;display:grid;place-items:center}
-.video-principal video{width:100%;height:100%;object-fit:contain;background:#02050b}
-.video-placeholder{padding:20px;color:#dbeaff;font-size:.95rem}
-.contador{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:17px auto 12px}
-.unidad{min-width:72px;padding:10px 12px;border:1px solid #ffffff44;border-radius:13px;background:#06152dbb;box-shadow:0 6px 18px #0003}
-.unidad strong{display:block;font-size:1.6rem;color:#ffe39b;font-variant-numeric:tabular-nums}
-.unidad span{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
-.boton-santa{background:linear-gradient(135deg,#254f9a,#122b65);border:1px solid #b8d8ff;margin:5px auto 18px}
-.pueblo{position:relative;z-index:2;display:block;width:100%;height:clamp(150px,30vh,280px);margin-top:auto;pointer-events:none}
-.video-pie{width:100%;height:clamp(60px,12vh,115px);display:block;object-fit:cover;background:#07152b;position:relative;z-index:1}
-.salir-wrap{position:relative;z-index:5;text-align:center;margin:10px auto 14px}
-.salir{background:linear-gradient(135deg,#8c2036,#4b1023);border:1px solid #ffd9df}
-.modal{position:fixed;inset:0;background:#020817ed;z-index:50;display:none;place-items:center;padding:14px}
-.modal.abierto{display:grid}
-.modal-caja{width:min(100%,920px);background:#081a34;border:1px solid #e8d18d;border-radius:18px;padding:12px;box-shadow:0 20px 70px #000b}
-.modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 5px 12px}
-.modal-top h2{font-family:Georgia,serif;color:#ffe6a8;font-size:1.2rem;margin:0}
-.cerrar{border:0;border-radius:50%;width:38px;height:38px;background:#a92338;color:white;font-size:1.3rem;cursor:pointer}
-.mapa{width:100%;height:min(68vh,620px);border:0;border-radius:12px;background:#0c1b31}
-.despedida{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 50% 45%,#174b45,#07152e 72%);display:none;place-items:center;text-align:center;padding:24px;overflow:hidden}
-.despedida.activa{display:grid}
-.despedida-contenido{position:relative;z-index:2;max-width:720px;animation:aparece .8s ease both}
-.despedida h2{font-family:Georgia,serif;font-size:clamp(2rem,8vw,4rem);color:#ffe7a1;text-shadow:0 0 22px #e6a83d;margin:0 0 18px}
-.despedida p{font-size:clamp(1.05rem,3.8vw,1.5rem);line-height:1.6}
-.copito{position:absolute;top:-12vh;animation:cae linear forwards;pointer-events:none}
-@keyframes cae{to{transform:translate3d(var(--x),115vh,0) rotate(540deg)}}
-@keyframes aparece{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.tv{position:fixed;inset:0;background:#000;z-index:100;display:none;align-items:center;justify-content:center}
-.tv.activa{display:flex}
-.tv-linea{width:100%;height:100%;background:#fff;box-shadow:0 0 15px 4px #fff;animation:apaga .85s ease-in forwards}
-@keyframes apaga{0%{transform:scaleY(1);opacity:1}65%{transform:scaleY(.012);opacity:1}100%{transform:scaleY(.012) scaleX(0);opacity:0}}
-.tv-punto{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;box-shadow:0 0 10px 4px #fff;animation:punto .3s .8s forwards}
-@keyframes punto{to{opacity:0;transform:scale(.1)}}
-
-/* Personalización, reproducción y sección para compartir */
-.video-principal{width:100%;max-width:1120px;transition:transform .45s ease,box-shadow .45s ease;border-radius:16px}
-.video-principal.reproduciendo{transform:scale(1.025);box-shadow:0 20px 55px #000b,0 0 25px #f4d78b55}
-.video-principal video{object-fit:contain}
-.contador{gap:7px;margin:12px auto 9px;transform:scale(.88);transform-origin:top center}
-.unidad{min-width:65px;padding:7px 9px;background:#06152d9c;backdrop-filter:blur(5px)}
-.unidad strong{font-size:1.35rem}
-.unidad span{font-size:.65rem}
-#mensaje{max-width:900px}
-.compartir{position:relative;z-index:4;width:min(94%,760px);margin:22px auto 14px;padding:18px 16px 16px;border:1px solid #f5d58b99;border-radius:20px;background:linear-gradient(145deg,#071a30eF,#123a36eF);box-shadow:0 14px 40px #0008;text-align:center}
-.regalo{display:inline-block;font-size:2.4rem;filter:drop-shadow(0 0 10px #ffd66b);animation:regaloPulsa 1.25s ease-in-out infinite}
-@keyframes regaloPulsa{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.13) rotate(4deg)}}
-.compartir h2{font-family:Georgia,serif;color:#ffe6a8;font-size:clamp(1.2rem,4vw,1.65rem);margin:5px 0}
-.compartir p{margin:7px 0 12px;color:#f4f7ff}
-.boton-compartir{border:0;border-radius:999px;padding:12px 19px;background:linear-gradient(135deg,#168653,#075232);color:white;font-weight:800;font-size:.98rem;box-shadow:0 7px 18px #0005;cursor:pointer}
-.form-compartir{display:none;margin:14px auto 0;max-width:420px;text-align:left}
-.form-compartir.visible{display:block}
-.form-compartir label{display:block;color:#ffe6a8;font-weight:700;margin-bottom:7px}
-.form-compartir input{width:100%;padding:13px 14px;border-radius:11px;border:1px solid #ffffff66;background:#ffffff12;color:#fff;font-size:1rem;outline:none}
-.form-compartir input::placeholder{color:#c4d0df}
-.acciones-compartir{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
-.acciones-compartir a,.acciones-compartir button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:45px;border:0;border-radius:11px;padding:10px;background:#168653;color:#fff;font-weight:800;text-decoration:none;font-size:.9rem;cursor:pointer}
-.acciones-compartir button{background:#284e87}
-#estadoCompartir{min-height:1.2em;margin:8px 0 0;color:#ffe6a8;font-size:.82rem}
-.pie-autor{position:relative;z-index:4;text-align:center;padding:12px 12px 24px;color:#fff1cc;font-size:.9rem;text-shadow:0 2px 7px #000;line-height:1.6}
-.pie-autor strong{color:#fff}
-@media(max-width:480px){.video-principal{width:100%;border-radius:12px}.video-principal.reproduciendo{transform:scale(1.01)}.contador{transform:scale(.82);margin-bottom:0}.acciones-compartir{grid-template-columns:1fr}.compartir{padding:16px 13px}}
-
-@media(min-width:850px){main{padding-top:22px}.pueblo{height:230px}}
-
-/* Tipografía y detalles navideños de la felicitación */
-@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&display=swap');
-body{font-family:'Cormorant Garamond',Georgia,serif}
-.intro h1,.mensaje,.compartir h2,.despedida h2,.modal-top h2,.pie-autor,.boton-navidad,.boton-santa,.salir,.boton-compartir{font-family:'Mountains of Christmas',cursive}
-.mensaje{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.25;letter-spacing:.02em}
-.nombre-led{display:inline-block;color:#fff9d9;font-family:'Mountains of Christmas',cursive;font-weight:700;letter-spacing:.035em;padding:0 .12em;text-shadow:0 0 4px #fff,0 0 9px #ffdf72,0 0 17px #ffcf42,0 0 27px #e72d48;animation:brilloNombre 1.35s steps(2,end) infinite}
-.nombre-led::before,.nombre-led::after{content:"✦";font-family:serif;font-size:.55em;vertical-align:top;color:#fff4a8;text-shadow:0 0 7px #fff,0 0 13px #ffcf42}
-@keyframes brilloNombre{0%,100%{filter:brightness(1);text-shadow:0 0 4px #fff,0 0 9px #ffdf72,0 0 17px #ffcf42,0 0 27px #e72d48}50%{filter:brightness(1.5);text-shadow:0 0 7px #fff,0 0 15px #fff,0 0 25px #4deaff,0 0 34px #ff3e65}}
-.salir-wrap.salida-final{margin:8px auto 28px}
-.ayuda-salida{margin:8px 0 0;color:#f5e8c8;font-size:.95rem;text-shadow:0 2px 6px #000}
-.boton-volver{margin-top:22px;border:1px solid #ffe6a8;border-radius:999px;padding:12px 20px;background:#f8e4b8;color:#17304c;font-weight:800;font-family:'Mountains of Christmas',cursive;font-size:1.05rem;cursor:pointer;box-shadow:0 5px 22px #0006}
-.volver-negro{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);border:1px solid #ffffff55;border-radius:999px;padding:9px 15px;background:#111;color:#aaa;font-size:.85rem;opacity:.75;cursor:pointer}
-
+:root{--gold:#ffe6a0;--red:#c92743;--green:#126447;--night:#07162e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:#fff;font-family:'Cormorant Garamond',Georgia,serif;background:#08182e;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer}
+#escena{position:fixed;inset:0;z-index:-5;overflow:hidden;background:linear-gradient(#07152f 0%,#193b65 58%,#d5e7ed 100%)}
+.luna{position:absolute;right:12%;top:8%;width:clamp(45px,8vw,95px);aspect-ratio:1;border-radius:50%;background:#fff6d7;box-shadow:0 0 30px 12px #fff5c077,0 0 100px #d5eaff66}
+.montana{position:absolute;bottom:20%;width:120%;height:45%;left:-10%;background:#294c70;clip-path:polygon(0 100%,0 65%,16% 20%,29% 70%,46% 8%,62% 65%,78% 24%,100% 72%,100% 100%);opacity:.85}
+.montana.lejana{bottom:24%;background:#aec8d8;opacity:.48;transform:scaleX(-1) scaleY(.8)}
+.suelo{position:absolute;bottom:0;width:100%;height:25%;background:linear-gradient(#eff8fa,#c8dfe9)}
+.cabana{position:absolute;bottom:12%;right:12%;width:clamp(150px,28vw,330px);height:clamp(105px,18vw,190px);background:#684c43;border:5px solid #3d3440;box-shadow:0 12px 28px #07152b77}
+.cabana:before{content:"";position:absolute;left:-9%;top:-40%;width:118%;height:60%;background:#38465a;clip-path:polygon(50% 0,100% 100%,0 100%);border-bottom:10px solid #edf6f7}
+.ventana-cabana{position:absolute;top:28%;left:15%;width:25%;height:37%;background:#ffd98a;box-shadow:0 0 25px #ffc76c;border:5px solid #382f39}
+.puerta{position:absolute;right:13%;bottom:0;width:23%;height:65%;background:#382d36;border:4px solid #d4b18a}
+.chimenea{position:absolute;right:23%;top:-47%;width:13%;height:45%;background:#55404a}
+.arbol-fondo{position:absolute;bottom:12%;width:0;height:0;border-left:clamp(22px,4vw,48px) solid transparent;border-right:clamp(22px,4vw,48px) solid transparent;border-bottom:clamp(100px,19vw,220px) solid #123e3b;filter:drop-shadow(0 7px 5px #10283a88)}
+.arbol-fondo:after{content:"";position:absolute;top:100%;left:-7px;width:14px;height:28px;background:#674632}
+.a1{left:9%}.a2{left:23%;transform:scale(.7);transform-origin:bottom}.a3{right:8%;transform:scale(.8);transform-origin:bottom}
+#nieve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.marco{position:absolute;inset:10px;border:12px solid #51392f;border-radius:9px;box-shadow:inset 0 0 0 3px #a77b55,0 0 0 2px #1b2738;pointer-events:none;opacity:.78}
+.marco:before,.marco:after{content:"";position:absolute;background:#51392f;box-shadow:0 0 0 2px #a77b55}
+.marco:before{width:9px;top:0;bottom:0;left:50%;transform:translateX(-50%)}
+.marco:after{height:9px;left:0;right:0;top:54%}
+.guirnalda{position:absolute;top:12px;left:12%;right:12%;height:35px;border-top:3px solid #294b3b;border-radius:50%;pointer-events:none}
+.guirnalda i{position:absolute;top:-4px;width:9px;height:12px;border-radius:50%;background:#ffdb75;box-shadow:0 0 12px #ffdb75;animation:parpadeo 1.5s infinite alternate}
+.guirnalda i:nth-child(2n){background:#f65d70;box-shadow:0 0 12px #f65d70;animation-delay:.5s}
+@keyframes parpadeo{to{opacity:.35;filter:brightness(.7)}}
+main{position:relative;z-index:1;width:min(100% - 26px,1050px);margin:0 auto;padding:26px 0 0;text-align:center}
+h1,h2,.navidad,.saludo,.boton{font-family:'Mountains of Christmas',cursive}
+h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3px 14px #00142b,0 0 22px #ffd66b;margin:8px 0}
+.subtitulo{font-size:clamp(1.1rem,3vw,1.55rem);color:#f8f0dc;text-shadow:0 2px 8px #00152b;margin:4px 0 18px}
+#saludo{font-size:clamp(1.6rem,5vw,2.7rem);line-height:1.22;color:#fff7d8;text-shadow:0 3px 12px #00152b;max-width:900px;margin:14px auto 20px}
+.nombre-led{font-family:'Mountains of Christmas',cursive;color:#fff9df;display:inline-block;padding:0 .08em;animation:led 1.15s steps(2,end) infinite;text-shadow:0 0 4px #fff,0 0 10px #ffe16a,0 0 18px #ffb52e,0 0 26px #ed3557}
+@keyframes led{50%{filter:brightness(1.7);text-shadow:0 0 7px #fff,0 0 17px #fff,0 0 27px #5be9ff,0 0 38px #f43c70}}
+.panel{background:linear-gradient(145deg,#071a30df,#102e42dc);border:1px solid #f6d88d88;border-radius:22px;padding:clamp(14px,3vw,24px);box-shadow:0 14px 38px #0006;backdrop-filter:blur(7px);margin:18px auto}
+.intro-panel{max-width:650px}
+.switch-area{display:flex;align-items:center;justify-content:center;gap:clamp(16px,5vw,55px);flex-wrap:wrap}
+.arbol-grande{position:relative;width:clamp(155px,36vw,245px);height:clamp(195px,43vw,285px);flex:none}
+.copa{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #0d6046;filter:drop-shadow(0 5px 6px #0008)}
+.copa.c1{--w:43px;--h:82px;top:20px}.copa.c2{--w:67px;--h:105px;top:65px;border-bottom-color:#0b503d}.copa.c3{--w:91px;--h:120px;top:112px;border-bottom-color:#0a4437}
+.tronco{position:absolute;bottom:0;left:calc(50% - 13px);width:26px;height:38px;background:#795034;border-radius:3px}
+.luces{position:absolute;inset:30px 10px 35px;z-index:2}
+.luz{position:absolute;width:10px;height:10px;border-radius:50%;background:#172f34;border:1px solid #70807855;opacity:.45;box-shadow:0 0 3px #000}
+.luz.prendida{opacity:1;animation:brilla .8s infinite alternate;box-shadow:0 0 7px var(--c),0 0 15px var(--c),0 0 25px var(--c);background:var(--c)}
+@keyframes brilla{to{filter:brightness(1.65);transform:scale(1.17)}}
+.estrella{position:absolute;top:-5px;left:50%;transform:translateX(-50%);font-size:37px;color:#65717d;z-index:4}
+.estrella.brilla{color:white;text-shadow:0 0 10px white,0 0 25px white,0 0 45px #bdeaff;animation:estrellaPulso 1s infinite alternate}
+@keyframes estrellaPulso{to{transform:translateX(-50%) scale(1.25)}}
+.cable-svg{width:clamp(90px,18vw,180px);height:100px;overflow:visible}
+.cable-base{fill:none;stroke:#f5f8f5;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 2px 2px #000)}
+.corriente{fill:none;stroke:#7eeaff;stroke-width:7;stroke-linecap:round;stroke-dasharray:12 18;stroke-dashoffset:120;filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 13px #43dfff);opacity:0}
+.cable-svg.activo .corriente{opacity:1;animation:recorre 1.25s linear forwards}
+@keyframes recorre{to{stroke-dashoffset:0}}
+.chispa{opacity:0;fill:#c9f8ff;filter:drop-shadow(0 0 7px white)}
+.cable-svg.activo .chispa{animation:chispear .25s 5 alternate}
+@keyframes chispear{to{opacity:1;transform:scale(1.6)}}
+.interruptor{width:116px;height:154px;position:relative;perspective:500px;flex:none}
+.caja-switch{position:absolute;inset:0;border-radius:16px;background:linear-gradient(145deg,#252b34,#07090d);border:3px solid #535a64;box-shadow:inset 0 2px 6px #ffffff22,0 14px 24px #0009}
+.boton-switch{position:absolute;inset:12px 13px 18px;border:0;border-radius:12px;background:linear-gradient(145deg,#ff626b,#ad1028 55%,#650b20);box-shadow:inset 0 5px 7px #ffffff55,inset 0 -8px 10px #35000d,0 8px 0 #380817,0 13px 17px #0008;transform:rotateX(8deg);color:white;text-shadow:0 2px 4px #57000d;font:700 1rem 'Mountains of Christmas',cursive;letter-spacing:.04em}
+.boton-switch:before{content:"";display:block;width:28px;height:28px;margin:0 auto 9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffefef,#ff6d7c 40%,#8d0b25 75%);box-shadow:0 0 12px #ff536d}
+.boton-switch:after{content:"ENCENDER";display:block;font-size:.88rem}
+.boton-switch:active{transform:translateY(5px) rotateX(8deg);box-shadow:inset 0 5px 7px #ffffff55,0 3px 0 #380817}
+.boton-switch:disabled{filter:saturate(.5)}
+.switch-leyenda{font-size:.85rem;color:#f8eac8;margin-top:8px}
+.cable-caption{font-size:.85rem;color:#e8f5ff}
+.boton{border:1px solid #ffe6a5;border-radius:999px;padding:12px 20px;color:#fff;background:linear-gradient(135deg,#c92b45,#7f1029);font-size:1.12rem;font-weight:bold;box-shadow:0 7px 20px #0006}
+.boton.verde{background:linear-gradient(135deg,#168653,#075232)}
+.boton.azul{background:linear-gradient(135deg,#2a5da6,#102d64)}
+#verVideo{margin:5px auto 12px}
+.video-box{width:100%;max-width:100%;aspect-ratio:16/9;position:relative;background:#020813;border:2px solid #f4d78b;border-radius:17px;overflow:hidden;box-shadow:0 15px 40px #0009;transition:transform .4s,box-shadow .4s}
+.video-box.playing{transform:scale(1.025);box-shadow:0 20px 55px #000c,0 0 28px #f4d78b66}
+.video-box video{width:100%;height:100%;object-fit:contain;background:#020813;display:block}
+#placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:#fff1ca;font-size:1.15rem;font-family:'Mountains of Christmas',cursive}
+.contador{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px auto 9px;transform:scale(.9);transform-origin:top center}
+.unidad{min-width:64px;padding:7px 9px;border:1px solid #fff5;border-radius:12px;background:#06152dbb;backdrop-filter:blur(5px)}
+.unidad strong{display:block;color:#ffe39b;font:700 1.35rem system-ui;font-variant-numeric:tabular-nums}.unidad span{font:600 .64rem system-ui;letter-spacing:.08em;text-transform:uppercase}
+#santa{margin:6px auto 15px}
+.pueblo{width:100%;height:clamp(120px,24vh,225px);display:block;margin-top:18px}
+.video-pie{width:100%;height:clamp(60px,11vh,105px);object-fit:cover;display:block;border-radius:10px;border:1px solid #fff4}
+.compartir{max-width:760px}
+.regalo{font-size:2.6rem;display:inline-block;filter:drop-shadow(0 0 12px #ffd66b);animation:regalo 1.2s infinite}
+@keyframes regalo{50%{transform:scale(1.16) rotate(5deg)}}
+.compartir h2,.despedida h2{color:#ffe6a8;font-size:clamp(1.5rem,5vw,2.2rem);margin:5px 0}
+.compartir p{font-size:1.15rem;margin:8px 0 13px}
+.form{display:none;max-width:430px;margin:14px auto 0;text-align:left}.form.visible{display:block}.form label{display:block;color:#ffe6a8;margin-bottom:7px;font-weight:bold}
+.form input{width:100%;padding:13px;border-radius:11px;border:1px solid #fff8;background:#ffffff13;color:white;font-size:1rem}.form input::placeholder{color:#d1d9e4}
+.acciones{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.acciones a,.acciones button{display:flex;align-items:center;justify-content:center;min-height:45px;border:0;border-radius:11px;padding:10px;background:#168653;color:#fff;font-weight:bold;text-decoration:none}.acciones button{background:#284e87}
+#estado{min-height:1.2em;color:#ffe6a8;font-size:.95rem}
+.creditos{text-align:center;padding:16px 12px 22px;color:#fff0c9;font-size:1.12rem;line-height:1.6;text-shadow:0 2px 8px #000}.creditos div:first-child{font-family:'Mountains of Christmas',cursive;font-size:1.35rem}
+.salir-area{text-align:center;padding:0 12px 30px}.salir-area p{margin:8px;color:#fff1d3}
+.modal{position:fixed;inset:0;z-index:40;background:#020817ed;display:none;place-items:center;padding:14px}.modal.open{display:grid}.modal-box{width:min(100%,900px);background:#081a34;border:1px solid #e8d18d;border-radius:18px;padding:12px}.modal-top{display:flex;justify-content:space-between;align-items:center;color:#ffe6a8;font:700 1.3rem 'Mountains of Christmas'}.close{border:0;border-radius:50%;width:38px;height:38px;background:#a92338;color:white;font-size:1.3rem}.mapa{width:100%;height:min(68vh,620px);border:0;border-radius:12px}
+.despedida{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 50% 45%,#174b45,#07152e 72%);display:none;place-items:center;text-align:center;padding:24px;overflow:hidden}.despedida.active{display:grid}.despedida-contenido{position:relative;z-index:2;max-width:720px}.despedida p{font-size:clamp(1.1rem,4vw,1.5rem);line-height:1.5}
+.tv{position:fixed;inset:0;background:#000;z-index:90;display:none;align-items:center;justify-content:center}.tv.active{display:flex}.tv-line{width:100%;height:100%;background:white;animation:apaga .9s ease-in forwards}.tv-dot{position:absolute;width:4px;height:4px;background:white;border-radius:50%;box-shadow:0 0 12px white;animation:dot .35s .9s forwards}
+@keyframes apaga{0%{transform:scaleY(1);opacity:1}65%{transform:scaleY(.012);opacity:1}100%{transform:scaleY(.012) scaleX(0);opacity:0}}@keyframes dot{to{opacity:0;transform:scale(.1)}}
+.volver{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);border:1px solid #fff8;border-radius:999px;padding:9px 16px;background:#111;color:#eee;z-index:3}
+@media(max-width:540px){main{width:calc(100% - 18px);padding-top:16px}.switch-area{gap:12px}.arbol-grande{width:160px;height:220px}.interruptor{width:96px;height:132px}.boton-switch{inset:10px 10px 15px}.acciones{grid-template-columns:1fr}.video-box.playing{transform:scale(1.012)}.contador{transform:scale(.84)}.marco{inset:4px;border-width:7px}.cabana{right:8%;bottom:13%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<video id="fondo" autoplay muted loop playsinline aria-hidden="true"><source src="videos/video%201.mp4" type="video/mp4"></video>
-<div class="sombra"></div><canvas id="cielo"></canvas>
-
-<section class="pantalla-inicio" id="inicio">
- <div class="intro">
-  <h1>ENCIENDE LA NAVIDAD</h1>
-  <div class="arbol" id="arbol" aria-label="Árbol navideño apagado">
-   <span class="estrella">★</span>
-   <div class="fila"><i class="led"></i></div>
-   <div class="fila"><i class="led"></i><i class="led"></i></div>
-   <div class="fila"><i class="led"></i><i class="led"></i><i class="led"></i></div>
-   <div class="fila"><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i></div>
-   <div class="fila"><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i></div>
-  </div>
-  <button class="boton-navidad" id="encender">✨ Encender árbol ✨</button>
- </div>
-</section>
-
+<div id="escena" aria-hidden="true">
+ <div class="luna"></div><div class="montana lejana"></div><div class="montana"></div>
+ <div class="arbol-fondo a1"></div><div class="arbol-fondo a2"></div><div class="arbol-fondo a3"></div>
+ <div class="cabana"><div class="chimenea"></div><div class="ventana-cabana"></div><div class="puerta"></div></div>
+ <div class="suelo"></div><canvas id="nieve"></canvas>
+ <div class="guirnalda"><i style="left:8%"></i><i style="left:23%"></i><i style="left:39%"></i><i style="left:57%"></i><i style="left:74%"></i><i style="left:91%"></i></div>
+ <div class="marco"></div>
+</div>
 <main>
- <div class="mensaje" id="mensaje">¡Feliz Navidad y familia! Te deseo que tengas una bonita Navidad y un feliz Año Nuevo 2027. 🎄✨</div>
- <button class="boton-navidad" id="verVideo">🎁 Feliz Navidad, presiona aquí 🎁</button>
- <div class="video-principal">
-  <video id="principal" controls playsinline preload="none" hidden><source src="videos/video%203.mp4" type="video/mp4"></video>
-  <div class="video-placeholder" id="avisoVideo">🎄 Aquí aparecerá tu felicitación navideña. El video se reproducirá cuando presiones el botón. 🎅</div>
- </div>
- <div class="contador" aria-label="Cuenta regresiva para Navidad">
-  <div class="unidad"><strong id="dias">000</strong><span>Días</span></div>
-  <div class="unidad"><strong id="horas">00</strong><span>Horas</span></div>
-  <div class="unidad"><strong id="minutos">00</strong><span>Minutos</span></div>
-  <div class="unidad"><strong id="segundos">00</strong><span>Segundos</span></div>
- </div>
- <button class="boton-santa" id="abrirSanta">🎅 ¿Quieres ver dónde va Santa con tu regalo? 🎁</button>
-</main>
-
-<svg class="pueblo" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
- <g fill="#102b45"><path d="M0 300V170l60-60 60 60V300z"/><path d="M200 300V150l70-70 70 70V300z"/><path d="M430 300V180l55-55 55 55V300z"/><path d="M620 300V160l65-65 65 65V300z"/></g>
- <g fill="#e7f2ff"><path d="M-6 172l66-66 66 66-12 0-54-54-54 54z"/><path d="M194 152l76-76 76 76-12 0-64-64-64 64z"/><path d="M424 182l61-61 61 61-12 0-49-49-49 49z"/><path d="M614 162l71-71 71 71-12 0-59-59-59 59z"/></g>
- <g fill="#ffd36c"><rect x="30" y="200" width="22" height="26" rx="2"/><rect x="75" y="200" width="22" height="26" rx="2"/><rect x="235" y="190" width="24" height="28" rx="2"/><rect x="285" y="230" width="24" height="28" rx="2"/><rect x="460" y="212" width="22" height="26" rx="2"/><rect x="655" y="195" width="24" height="28" rx="2"/><rect x="705" y="235" width="22" height="26" rx="2"/></g>
- <g fill="#126044"><path d="M365 300l30-90 30 90z"/><path d="M540 300l24-70 24 70z"/><path d="M150 300l22-60 22 60z"/></g>
- <path d="M0 270q200-24 400-6t400-12V300H0z" fill="#f4f8ff"/>
-</svg>
-<video class="video-pie" autoplay muted loop playsinline aria-label="Video decorativo navideño inferior"><source src="videos/video%202.mp4" type="video/mp4"></video>
-<section class="compartir" aria-label="Compartir tarjeta navideña">
- <div class="regalo" aria-hidden="true">🎁</div>
- <h2>¿Te gustó esta tarjeta?</h2>
- <p>¡Envía esta tarjeta a alguien más y comparte la alegría de la Navidad! ✨</p>
- <button class="boton-compartir" id="mostrarCompartir">🎁 Enviar esta tarjeta a alguien más</button>
- <div class="form-compartir" id="formCompartir">
-  <label for="nombreDestinatario">¿A qué persona va dirigida?</label>
-  <input id="nombreDestinatario" type="text" maxlength="50" placeholder="Escribe su nombre, por ejemplo: Vanessa" autocomplete="given-name">
-  <div class="acciones-compartir">
-   <a id="enviarWhatsApp" href="#" target="_blank" rel="noopener">💬 Enviar por WhatsApp</a>
-   <button type="button" id="copiarEnlace">🔗 Copiar enlace</button>
+ <h1>La magia de la Navidad</h1>
+ <p class="subtitulo">Una felicitación preparada con cariño, especialmente para ti. ❄️</p>
+ <section class="panel intro-panel" id="panelEncendido">
+  <h2 class="navidad">✨ Enciende la Navidad ✨</h2>
+  <p class="subtitulo">Presiona el interruptor y deja que la luz llegue hasta nuestro árbol.</p>
+  <div class="switch-area">
+   <div class="arbol-grande" id="arbol" aria-label="Árbol navideño apagado">
+    <span class="estrella" id="estrella">★</span><div class="copa c1"></div><div class="copa c2"></div><div class="copa c3"></div>
+    <div class="luces" id="luces"></div><div class="tronco"></div>
+   </div>
+   <svg class="cable-svg" id="cable" viewBox="0 0 180 100" aria-label="Cable eléctrico blanco">
+    <path class="cable-base" d="M5 75 C42 75 42 20 82 48 S135 83 175 25"/>
+    <path class="corriente" d="M5 75 C42 75 42 20 82 48 S135 83 175 25"/>
+    <path class="chispa" d="M78 25l-9 19 12-3-6 19 19-27-13 3z"/>
+   </svg>
+   <div><div class="interruptor"><div class="caja-switch"><button class="boton-switch" id="encender" aria-label="Encender el árbol"></button></div></div><div class="switch-leyenda">Interruptor de encendido</div></div>
   </div>
-  <p id="estadoCompartir" aria-live="polite"></p>
+  <p class="cable-caption">Una chispa de luz recorrerá el cable hasta iluminar el árbol. ⚡</p>
+ </section>
+ <p class="saludo" id="saludo">¡Feliz Navidad y familia! Que tengan una bonita Navidad y un feliz Año Nuevo 2027. 🎄✨</p>
+ <button class="boton verde" id="verVideo">🎁 Feliz Navidad, presiona aquí 🎁</button>
+ <section class="video-box" id="videoBox">
+  <video id="principal" controls playsinline preload="none" hidden><source src="videos/video%203.mp4" type="video/mp4"></video>
+  <div id="placeholder">Aquí aparecerá tu felicitación navideña. Presiona el botón para reproducirla. 🎅</div>
+ </section>
+ <div class="contador" aria-label="Cuenta regresiva para Navidad">
+  <div class="unidad"><strong id="dias">000</strong><span>Días</span></div><div class="unidad"><strong id="horas">00</strong><span>Horas</span></div><div class="unidad"><strong id="minutos">00</strong><span>Minutos</span></div><div class="unidad"><strong id="segundos">00</strong><span>Segundos</span></div>
  </div>
-</section>
-<footer class="pie-autor" id="pieAutor">
- <div>Hecho con todo el 💓</div>
- <div>Te deseamos felices fiestas 🎄✨🎅</div>
- <div id="creditoAutor">Creado por profesora Beatriz Ayala y Escuela Rafael Ramírez.</div>
-</footer>
-<div class="salir-wrap salida-final">
- <button class="salir" id="salir">🎄 Terminar visita</button>
- <p class="ayuda-salida">Cuando quieras, puedes despedirte de esta tarjeta.</p>
-</div>
-
-<div class="modal" id="modalSanta" role="dialog" aria-modal="true" aria-label="Viaje de Santa Claus">
- <div class="modal-caja">
-  <div class="modal-top"><h2>🎅 El viaje de Santa Claus 🎄</h2><button class="cerrar" id="cerrarSanta" aria-label="Cerrar">×</button></div>
-  <iframe class="mapa" src="https://www.noradsanta.org/embed.html" title="Mapa del recorrido de Santa Claus" allowfullscreen loading="lazy"></iframe>
- </div>
-</div>
-<section class="despedida" id="despedida">
- <div class="despedida-contenido">
-  <h2>¡Que la magia nunca termine! 🎄</h2>
-  <p>Gracias por compartir esta Navidad con nosotros. Que en tu hogar nunca falten el amor, la alegría, la salud y la ilusión. ¡Felices fiestas! 🎁⭐❤️</p>
-  <div style="font-size:2rem">🎅 🎄 🦌 🎁 ❄️ ⭐ 🔔 ⛄</div>
-  <button class="boton-volver" id="volverTarjeta">↩ Volver a la tarjeta</button>
- </div>
-</section>
-<div class="tv" id="tv"><div class="tv-linea"></div><div class="tv-punto"></div><button class="volver-negro" id="volverDesdeNegro">Volver a la tarjeta</button></div>
-
+ <button class="boton azul" id="santa">🎅 ¿Quieres ver el recorrido de Santa? 🎁</button>
+ <svg class="pueblo" viewBox="0 0 800 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path fill="#152e49" d="M0 240V115l65-65 65 65v125zm180 0V90l75-75 75 75v150zm210 0V125l60-60 60 60v115zm180 0V95l70-70 70 70v145z"/>
+  <path fill="#f5fbff" d="M-8 118L65 45l73 73-14 0-59-58-59 58zm180-28 83-83 83 83-14 0-69-69-69 69zm202 38 76-76 76 76-14 0-62-62-62 62zm180-30 78-78 78 78-14 0-64-64-64 64z"/>
+  <g fill="#ffd47c"><rect x="35" y="145" width="24" height="30"/><rect x="85" y="145" width="24" height="30"/><rect x="220" y="130" width="27" height="32"/><rect x="280" y="165" width="25" height="30"/><rect x="445" y="145" width="24" height="30"/><rect x="640" y="140" width="25" height="31"/><rect x="700" y="172" width="24" height="30"/></g>
+  <path fill="#edf6f8" d="M0 215q180-24 400-6t400-10v41H0z"/>
+ </svg>
+ <video class="video-pie" autoplay muted loop playsinline preload="metadata" aria-label="Animación navideña decorativa"><source src="videos/video%202.mp4" type="video/mp4"></video>
+ <section class="panel compartir" aria-label="Compartir felicitación">
+  <div class="regalo">🎁</div><h2>¿Te gustó esta tarjeta?</h2>
+  <p>¡Envía esta tarjeta a alguien más y comparte un poquito de alegría navideña!</p>
+  <button class="boton verde" id="mostrarCompartir">🎁 Enviar esta tarjeta a alguien más</button>
+  <div class="form" id="form">
+   <label for="nombre">¿A qué persona va dirigida?</label><input id="nombre" maxlength="50" placeholder="Escribe su nombre, por ejemplo: Vanessa" autocomplete="given-name">
+   <div class="acciones"><a id="whatsapp" href="#" target="_blank" rel="noopener">💬 Enviar por WhatsApp</a><button id="copiar" type="button">🔗 Copiar enlace</button></div>
+   <p id="estado" aria-live="polite"></p>
+  </div>
+ </section>
+ <footer class="creditos"><div>Hecho con todo el 💓</div><div>Te deseamos felices fiestas 🎄✨🎅</div><div id="credito">Creado por profesora Beatriz Ayala y Escuela Rafael Ramírez.</div></footer>
+ <section class="salir-area"><button class="boton" id="salir">🎄 Terminar visita</button><p>Cuando quieras, puedes despedirte de esta tarjeta.</p></section>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Recorrido de Santa Claus"><div class="modal-box"><div class="modal-top"><span>🎅 El recorrido de Santa Claus</span><button class="close" id="cerrar" aria-label="Cerrar">×</button></div><iframe class="mapa" src="https://www.noradsanta.org/embed.html" title="Mapa del recorrido de Santa Claus" allowfullscreen loading="lazy"></iframe></div></div>
+<section class="despedida" id="despedida"><div class="despedida-contenido"><h2>¡Que la magia de la Navidad te acompañe! 🎄</h2><p id="textoDespedida">Gracias por compartir este momento. Que en tu hogar nunca falten el amor, la alegría y la ilusión. ¡Felices fiestas! 🎁⭐❤️</p><div style="font-size:2.2rem">🎅 🎄 🦌 🎁 ❄️ ⭐ 🔔 ⛄</div><button class="boton volver" id="volver">↩ Volver a la tarjeta</button></div></section>
+<div class="tv" id="tv"><div class="tv-line"></div><div class="tv-dot"></div><button class="volver" id="volverNegro">Volver a la tarjeta</button></div>
 <script>
-const $=id=>document.getElementById(id);
-// El enlace original define la autoría: ?autor=escuela o ?autor=miguel.
-const parametros=new URLSearchParams(location.search);
-const autor=(parametros.get("autor")||"escuela").toLowerCase()==="miguel"?"miguel":"escuela";
-const destinatario=(parametros.get("para")||parametros.get("persona")||"").trim();
-const nombreBonito=s=>s.replace(/\s+/g," ").trim().replace(/(^|\s)\p{L}/gu,m=>m.toUpperCase());
-const nombreVisible=destinatario?nombreBonito(destinatario):"";
-if(nombreVisible){const seguro=nombreVisible.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));$("mensaje").innerHTML=`¡Feliz Navidad, <span class="nombre-led">${seguro} y familia</span>! Te deseo que tengan una bonita Navidad y un feliz Año Nuevo 2027. 🎄✨`;}
-$("creditoAutor").textContent=autor==="miguel"?"Creado por Miguel Cedillo, Ruta 5105.":"Creado por profesora Beatriz Ayala y Escuela Rafael Ramírez.";
-const botonCompartir=$("mostrarCompartir"),formCompartir=$("formCompartir"),campoNombre=$("nombreDestinatario"),linkWhatsApp=$("enviarWhatsApp"),copiar=$("copiarEnlace");
-botonCompartir.addEventListener("click",()=>{formCompartir.classList.toggle("visible");if(formCompartir.classList.contains("visible"))campoNombre.focus()});
-function crearEnlace(){const n=campoNombre.value.replace(/\s+/g," ").trim();if(!n){$("estadoCompartir").textContent="Escribe primero el nombre de la persona.";campoNombre.focus();return null;}const u=new URL(location.href);u.search="";u.searchParams.set("para",n);u.searchParams.set("autor",autor);return {url:u.toString(),nombre:n};}
-campoNombre.addEventListener("input",()=>{const d=crearEnlaceSilencioso();if(d)linkWhatsApp.href="https://wa.me/?text="+encodeURIComponent(`¡Hola! Te comparto esta tarjeta de Navidad para ti, ${d.nombre}. 🎄✨ ${d.url}`)});
-function crearEnlaceSilencioso(){const n=campoNombre.value.replace(/\s+/g," ").trim();if(!n)return null;const u=new URL(location.href);u.search="";u.searchParams.set("para",n);u.searchParams.set("autor",autor);return {url:u.toString(),nombre:n};}
-linkWhatsApp.addEventListener("click",e=>{const d=crearEnlace();if(!d){e.preventDefault();return;}linkWhatsApp.href="https://wa.me/?text="+encodeURIComponent(`¡Hola! Te comparto esta tarjeta de Navidad para ti, ${d.nombre}. 🎄✨ ${d.url}`);});
-copiar.addEventListener("click",async()=>{const d=crearEnlace();if(!d)return;try{await navigator.clipboard.writeText(d.url);$("estadoCompartir").textContent="¡Enlace copiado! Ahora pégalo en el chat de WhatsApp."; }catch(e){$("estadoCompartir").textContent="No se pudo copiar automáticamente. Mantén presionado el enlace de WhatsApp o vuelve a intentarlo.";}});
-const colores=["#ff4242","#ffd447","#36d9ff","#ff65d4","#75ff8a","#fff"];
-$("encender").addEventListener("click",()=>{
- const arbol=$("arbol");arbol.classList.add("encendido");
- arbol.querySelectorAll(".led").forEach((led,i)=>{led.style.setProperty("--color",colores[i%colores.length]);led.style.setProperty("--d",(i*.13)+"s")});
- $("encender").disabled=true;$("encender").textContent="✨ ¡Feliz Navidad! ✨";
- setTimeout(()=>$("inicio").classList.add("oculta"),3900);
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var params=new URLSearchParams(location.search);
+var autor=(params.get('autor')||'escuela').toLowerCase()==='miguel'?'miguel':'escuela';
+var nombre=(params.get('para')||params.get('persona')||'').replace(/\s+/g,' ').trim();
+var bonito=function(s){return s.replace(/(^|\s)\p{L}/gu,function(m){return m.toUpperCase()})};
+if(nombre){var span=document.createElement('span');span.className='nombre-led';span.textContent=bonito(nombre)+' y familia';$('saludo').textContent='¡Feliz Navidad, ';$('saludo').appendChild(span);$('saludo').appendChild(document.createTextNode('! Te deseo que tengan una bonita Navidad y un feliz Año Nuevo 2027. 🎄✨'));$('textoDespedida').textContent='¡Felices fiestas, '+bonito(nombre)+' y familia! Gracias por compartir esta tarjeta. Que la alegría y la ilusión acompañen su hogar durante todo el año. 🎄❤️'}
+$('credito').textContent=autor==='miguel'?'Creado por Miguel Cedillo, Ruta 5105.':'Creado por profesora Beatriz Ayala y Escuela Rafael Ramírez.';
+var luces=$('luces'),colores=['#ff4545','#ffd447','#39dfff','#ff69d4','#79ff8c','#fff5cc'];
+for(var i=0;i<31;i++){var l=document.createElement('i');l.className='luz';var row=Math.floor(i/7),col=i%7;l.style.left=(18+col*10+((row%2)*4))+'%';l.style.top=(row*19+((col%2)*5))+'%';l.dataset.i=i;luces.appendChild(l)}
+var encendido=false;
+$('encender').addEventListener('click',function(){
+ if(encendido)return;encendido=true;$('encender').disabled=true;$('encender').textContent='ENCENDIDO';$('cable').classList.add('activo');
+ var all=Array.prototype.slice.call(luces.children);
+ all.forEach(function(l,i){setTimeout(function(){l.classList.add('prendida');l.style.setProperty('--c',colores[i%colores.length])},1250+i*105)});
+ setTimeout(function(){$('estrella').classList.add('brilla')},1250+all.length*105+250);
+ setTimeout(function(){window.scrollTo({top:0,behavior:'smooth'})},300);
 });
-$("verVideo").addEventListener("click",()=>{
- const v=$("principal");v.hidden=false;$("avisoVideo").hidden=true;v.closest(".video-principal").classList.add("reproduciendo");v.play().catch(()=>{});
+$('verVideo').addEventListener('click',function(){var v=$('principal');v.hidden=false;$('placeholder').hidden=true;$('videoBox').classList.add('playing');v.play().catch(function(){$('placeholder').hidden=false;$('placeholder').textContent='Presiona reproducir en el video para comenzar. 🎄'});});
+$('principal').addEventListener('play',function(){$('videoBox').classList.add('playing')});
+$('principal').addEventListener('pause',function(){$('videoBox').classList.remove('playing')});
+$('santa').addEventListener('click',function(){$('modal').classList.add('open')});$('cerrar').addEventListener('click',function(){$('modal').classList.remove('open')});
+$('modal').addEventListener('click',function(e){if(e.target===$('modal'))$('modal').classList.remove('open')});
+var end=new Date('2026-12-24T00:00:00-06:00').getTime();
+function countdown(){var t=Math.max(0,end-Date.now());$('dias').textContent=String(Math.floor(t/86400000)).padStart(3,'0');$('horas').textContent=String(Math.floor(t%86400000/3600000)).padStart(2,'0');$('minutos').textContent=String(Math.floor(t%3600000/60000)).padStart(2,'0');$('segundos').textContent=String(Math.floor(t%60000/1000)).padStart(2,'0')}
+countdown();setInterval(countdown,1000);
+var form=$('form'),input=$('nombre'),wa=$('whatsapp');
+$('mostrarCompartir').addEventListener('click',function(){form.classList.toggle('visible');if(form.classList.contains('visible'))input.focus()});
+function shareData(){var n=input.value.replace(/\s+/g,' ').trim();if(!n){$('estado').textContent='Escribe primero el nombre de la persona.';input.focus();return null}var u=new URL(location.href);u.search='';u.searchParams.set('para',n);u.searchParams.set('autor',autor);return{url:u.toString(),name:n}}
+input.addEventListener('input',function(){var d=shareDataQuiet();if(d)wa.href='https://wa.me/?text='+encodeURIComponent('¡Hola! Te comparto esta tarjeta navideña para ti, '+d.name+'. 🎄✨ '+d.url)});
+function shareDataQuiet(){var n=input.value.replace(/\s+/g,' ').trim();if(!n)return null;var u=new URL(location.href);u.search='';u.searchParams.set('para',n);u.searchParams.set('autor',autor);return{url:u.toString(),name:n}}
+wa.addEventListener('click',function(e){var d=shareData();if(!d){e.preventDefault();return}wa.href='https://wa.me/?text='+encodeURIComponent('¡Hola! Te comparto esta tarjeta navideña para ti, '+d.name+'. 🎄✨ '+d.url)});
+$('copiar').addEventListener('click',async function(){var d=shareData();if(!d)return;try{await navigator.clipboard.writeText(d.url);$('estado').textContent='¡Enlace copiado! Ahora pégalo en el chat de WhatsApp.'}catch(e){input.focus();input.select();$('estado').textContent='Mantén presionado el texto seleccionado y elige Copiar.'}});
+var timer=null;
+function volver(){if(timer)clearTimeout(timer);$('despedida').classList.remove('active');$('tv').classList.remove('active');$('tv').style.display='none';$('despedida').style.display='none';document.querySelectorAll('.copito').forEach(function(x){x.remove()});window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
+$('volver').addEventListener('click',volver);$('volverNegro').addEventListener('click',volver);
+$('salir').addEventListener('click',function(){
+ $('despedida').classList.add('active');
+ var emojis=['❄️','🎁','🎄','⭐','⛄','🔔','🎅','🦌','✨'];
+ for(var j=0;j<65;j++){var e=document.createElement('span');e.className='copito';e.textContent=emojis[Math.floor(Math.random()*emojis.length)];e.style.cssText='position:absolute;top:-10vh;left:'+(Math.random()*100)+'%;font-size:'+(18+Math.random()*25)+'px;animation:cae '+(3+Math.random()*4)+'s '+(Math.random()*1.5)+'s linear forwards';$('despedida').appendChild(e)}
+ timer=setTimeout(function(){$('despedida').classList.remove('active');$('despedida').style.display='none';$('tv').style.display='flex';$('tv').classList.add('active')},6500);
 });
-$("abrirSanta").addEventListener("click",()=>$("modalSanta").classList.add("abierto"));
-$("cerrarSanta").addEventListener("click",()=>$("modalSanta").classList.remove("abierto"));
-$("modalSanta").addEventListener("click",e=>{if(e.target===$("modalSanta"))$("modalSanta").classList.remove("abierto")});
-const fin=new Date("2026-12-24T00:00:00-06:00").getTime();
-function cuenta(){let d=Math.max(0,fin-Date.now());$("dias").textContent=String(Math.floor(d/86400000)).padStart(3,"0");$("horas").textContent=String(Math.floor(d%86400000/3600000)).padStart(2,"0");$("minutos").textContent=String(Math.floor(d%3600000/60000)).padStart(2,"0");$("segundos").textContent=String(Math.floor(d%60000/1000)).padStart(2,"0")}
-cuenta();setInterval(cuenta,1000);
-let temporizadorDespedida=null;
-function volverATarjeta(){
- if(temporizadorDespedida)clearTimeout(temporizadorDespedida);
- $("despedida").classList.remove("activa");
- $("tv").classList.remove("activa");
- $("despedida").style.display="";
- $("tv").style.display="";
- document.querySelectorAll(".copito").forEach(e=>e.remove());
- window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
-}
-$("volverTarjeta").addEventListener("click",volverATarjeta);
-$("volverDesdeNegro").addEventListener("click",volverATarjeta);
-$("salir").addEventListener("click",()=>{
- $("despedida").style.display="grid";
- $("despedida").classList.add("activa");
- const emojis=["❄️","🎁","🎄","⭐","⛄","🔔","🎅","🦌","✨"];
- for(let i=0;i<65;i++){const e=document.createElement("span");e.className="copito";e.textContent=emojis[Math.floor(Math.random()*emojis.length)];e.style.left=Math.random()*100+"%";e.style.fontSize=(18+Math.random()*25)+"px";e.style.animationDuration=(3+Math.random()*4)+"s";e.style.animationDelay=(Math.random()*2)+"s";e.style.setProperty("--x",(Math.random()*160-80)+"px");$("despedida").appendChild(e)}
- temporizadorDespedida=setTimeout(()=>{
-  $("despedida").classList.remove("activa");
-  $("despedida").style.display="none";
-  $("tv").style.display="flex";
-  $("tv").classList.add("activa");
- },6000);
-});
-const c=document.createElement("canvas");c.id="nieve";c.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none";document.body.appendChild(c);
-const ctx=c.getContext("2d");let flakes=[],w,h;
-function resize(){w=c.width=innerWidth;h=c.height=innerHeight;flakes=Array.from({length:100},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+1,s:Math.random()*.8+.35}))}
-addEventListener("resize",resize);resize();
-function snow(){ctx.clearRect(0,0,w,h);ctx.fillStyle="#fff";for(const f of flakes){ctx.globalAlpha=.75;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=Math.sin(f.y*.01)*.3;if(f.y>h){f.y=-5;f.x=Math.random()*w}}ctx.globalAlpha=1;requestAnimationFrame(snow)}snow();
+var canvas=$('nieve'),ctx=canvas.getContext('2d'),flakes=[],w=0,h=0;
+function resize(){var dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);flakes=Array.from({length:Math.min(130,Math.floor(w/5))},function(){return{x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.6,s:Math.random()*.75+.3,drift:Math.random()*.5-.25}})}
+addEventListener('resize',resize);resize();
+function snow(){ctx.clearRect(0,0,w,h);ctx.fillStyle='#fff';flakes.forEach(function(f){ctx.globalAlpha=.78;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.drift+Math.sin(f.y*.012)*.2;if(f.y>h+4){f.y=-5;f.x=Math.random()*w}});ctx.globalAlpha=1;requestAnimationFrame(snow)}snow();
+})();
 </script>
 </body></html>
