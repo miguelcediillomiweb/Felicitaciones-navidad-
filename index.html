@@ -7,9 +7,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#ffe6a0;--red:#c92743;--green:#126447;--night:#07162e}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:#fff;font-family:'Cormorant Garamond',Georgia,serif;background:#08182e;overflow-x:hidden}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:#fff;background:transparent;font-family:'Cormorant Garamond',Georgia,serif;background:#08182e;overflow-x:hidden}
 button,input{font:inherit}button{cursor:pointer}
-#escena{position:fixed;inset:0;z-index:-5;overflow:hidden;background:linear-gradient(#07152f 0%,#193b65 58%,#d5e7ed 100%)}
+#escena{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(180deg,#07152f 0%,#102d50 48%,#527b98 78%,#d8e9ef 100%)}
 .luna{position:absolute;right:12%;top:8%;width:clamp(45px,8vw,95px);aspect-ratio:1;border-radius:50%;background:#fff6d7;box-shadow:0 0 30px 12px #fff5c077,0 0 100px #d5eaff66}
 .montana{position:absolute;bottom:20%;width:120%;height:45%;left:-10%;background:#294c70;clip-path:polygon(0 100%,0 65%,16% 20%,29% 70%,46% 8%,62% 65%,78% 24%,100% 72%,100% 100%);opacity:.85}
 .montana.lejana{bottom:24%;background:#aec8d8;opacity:.48;transform:scaleX(-1) scaleY(.8)}
@@ -23,15 +23,15 @@ button,input{font:inherit}button{cursor:pointer}
 .arbol-fondo:after{content:"";position:absolute;top:100%;left:-7px;width:14px;height:28px;background:#674632}
 .a1{left:9%}.a2{left:23%;transform:scale(.7);transform-origin:bottom}.a3{right:8%;transform:scale(.8);transform-origin:bottom}
 #nieve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.marco{position:absolute;inset:10px;border:12px solid #51392f;border-radius:9px;box-shadow:inset 0 0 0 3px #a77b55,0 0 0 2px #1b2738;pointer-events:none;opacity:.78}
+.marco{display:none}
 .marco:before,.marco:after{content:"";position:absolute;background:#51392f;box-shadow:0 0 0 2px #a77b55}
 .marco:before{width:9px;top:0;bottom:0;left:50%;transform:translateX(-50%)}
 .marco:after{height:9px;left:0;right:0;top:54%}
-.guirnalda{position:absolute;top:12px;left:12%;right:12%;height:35px;border-top:3px solid #294b3b;border-radius:50%;pointer-events:none}
+.guirnalda{display:none}
 .guirnalda i{position:absolute;top:-4px;width:9px;height:12px;border-radius:50%;background:#ffdb75;box-shadow:0 0 12px #ffdb75;animation:parpadeo 1.5s infinite alternate}
 .guirnalda i:nth-child(2n){background:#f65d70;box-shadow:0 0 12px #f65d70;animation-delay:.5s}
-@keyframes parpadeo{to{opacity:.35;filter:brightness(.7)}}
-main{position:relative;z-index:1;width:min(100% - 26px,1050px);margin:0 auto;padding:26px 0 0;text-align:center}
+@keyframes cae{to{transform:translateY(120vh) rotate(360deg);opacity:.1}}\n@keyframes parpadeo{to{opacity:.35;filter:brightness(.7)}}
+main{position:relative;z-index:1;width:min(100% - 26px,1050px);margin:0 auto;padding:26px 0 0;text-align:center;display:none}main.visible{display:block}#bienvenida{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at 50% 35%,#244b6d 0%,#0a1b34 65%,#030b18 100%);transition:opacity .9s ease,visibility .9s ease}#bienvenida.oculta{opacity:0;visibility:hidden;pointer-events:none}#bienvenida .intro-panel{width:min(100%,760px);margin:0;background:linear-gradient(145deg,#071a30f5,#102e42f2);border:1px solid #f6d88d99}#bienvenida .switch-area{gap:clamp(10px,3vw,36px)}#bienvenida .cable-svg{width:clamp(60px,14vw,150px)}#bienvenida .arbol-grande{width:clamp(145px,28vw,220px)}
 h1,h2,.navidad,.saludo,.boton{font-family:'Mountains of Christmas',cursive}
 h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3px 14px #00142b,0 0 22px #ffd66b;margin:8px 0}
 .subtitulo{font-size:clamp(1.1rem,3vw,1.55rem);color:#f8f0dc;text-shadow:0 2px 8px #00152b;margin:4px 0 18px}
@@ -77,9 +77,9 @@ h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3
 .video-box.playing{transform:scale(1.025);box-shadow:0 20px 55px #000c,0 0 28px #f4d78b66}
 .video-box video{width:100%;height:100%;object-fit:contain;background:#020813;display:block}
 #placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:#fff1ca;font-size:1.15rem;font-family:'Mountains of Christmas',cursive}
-.contador{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px auto 9px;transform:scale(.9);transform-origin:top center}
-.unidad{min-width:64px;padding:7px 9px;border:1px solid #fff5;border-radius:12px;background:#06152dbb;backdrop-filter:blur(5px)}
-.unidad strong{display:block;color:#ffe39b;font:700 1.35rem system-ui;font-variant-numeric:tabular-nums}.unidad span{font:600 .64rem system-ui;letter-spacing:.08em;text-transform:uppercase}
+.contador{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:18px auto 15px;transform:none;transform-origin:top center;position:relative;z-index:2}
+.unidad{min-width:76px;padding:10px 12px;border:1px solid #ffe6a0aa;border-radius:12px;background:#06152df2;backdrop-filter:blur(5px);box-shadow:0 5px 16px #0006}
+.unidad strong{display:block;color:#ffe39b;font:700 1.65rem system-ui;font-variant-numeric:tabular-nums}.unidad span{font:600 .64rem system-ui;letter-spacing:.08em;text-transform:uppercase}
 #santa{margin:6px auto 15px}
 .pueblo{width:100%;height:clamp(120px,24vh,225px);display:block;margin-top:18px}
 .video-pie{width:100%;height:clamp(60px,11vh,105px);object-fit:cover;display:block;border-radius:10px;border:1px solid #fff4}
@@ -99,23 +99,12 @@ h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3
 .tv{position:fixed;inset:0;background:#000;z-index:90;display:none;align-items:center;justify-content:center}.tv.active{display:flex}.tv-line{width:100%;height:100%;background:white;animation:apaga .9s ease-in forwards}.tv-dot{position:absolute;width:4px;height:4px;background:white;border-radius:50%;box-shadow:0 0 12px white;animation:dot .35s .9s forwards}
 @keyframes apaga{0%{transform:scaleY(1);opacity:1}65%{transform:scaleY(.012);opacity:1}100%{transform:scaleY(.012) scaleX(0);opacity:0}}@keyframes dot{to{opacity:0;transform:scale(.1)}}
 .volver{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);border:1px solid #fff8;border-radius:999px;padding:9px 16px;background:#111;color:#eee;z-index:3}
-@media(max-width:540px){main{width:calc(100% - 18px);padding-top:16px}.switch-area{gap:12px}.arbol-grande{width:160px;height:220px}.interruptor{width:96px;height:132px}.boton-switch{inset:10px 10px 15px}.acciones{grid-template-columns:1fr}.video-box.playing{transform:scale(1.012)}.contador{transform:scale(.84)}.marco{inset:4px;border-width:7px}.cabana{right:8%;bottom:13%}}
+@media(max-width:540px){main{width:calc(100% - 18px);padding-top:16px}#bienvenida{padding:10px}#bienvenida .intro-panel{padding:13px 9px}#bienvenida .switch-area{gap:5px}#bienvenida .cable-svg{width:48px;height:70px}#bienvenida .arbol-grande{width:130px;height:190px}.switch-area{gap:12px}.arbol-grande{width:160px;height:220px}.interruptor{width:96px;height:132px}.boton-switch{inset:10px 10px 15px}.acciones{grid-template-columns:1fr}.video-box.playing{transform:scale(1.012)}.contador{transform:scale(.84)}.marco{inset:4px;border-width:7px}.cabana{right:8%;bottom:13%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div id="escena" aria-hidden="true">
- <div class="luna"></div><div class="montana lejana"></div><div class="montana"></div>
- <div class="arbol-fondo a1"></div><div class="arbol-fondo a2"></div><div class="arbol-fondo a3"></div>
- <div class="cabana"><div class="chimenea"></div><div class="ventana-cabana"></div><div class="puerta"></div></div>
- <div class="suelo"></div><canvas id="nieve"></canvas>
- <div class="guirnalda"><i style="left:8%"></i><i style="left:23%"></i><i style="left:39%"></i><i style="left:57%"></i><i style="left:74%"></i><i style="left:91%"></i></div>
- <div class="marco"></div>
-</div>
-<main>
- <h1>La magia de la Navidad</h1>
- <p class="subtitulo">Una felicitación preparada con cariño, especialmente para ti. ❄️</p>
- <section class="panel intro-panel" id="panelEncendido">
+<section id="bienvenida" aria-label="Encendido del árbol de Navidad"> <section class="panel intro-panel" id="panelEncendido">
   <h2 class="navidad">✨ Enciende la Navidad ✨</h2>
   <p class="subtitulo">Presiona el interruptor y deja que la luz llegue hasta nuestro árbol.</p>
   <div class="switch-area">
@@ -131,7 +120,19 @@ h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3
    <div><div class="interruptor"><div class="caja-switch"><button class="boton-switch" id="encender" aria-label="Encender el árbol"></button></div></div><div class="switch-leyenda">Interruptor de encendido</div></div>
   </div>
   <p class="cable-caption">Una chispa de luz recorrerá el cable hasta iluminar el árbol. ⚡</p>
- </section>
+ </section></section>
+<div id="escena" aria-hidden="true">
+ <div class="luna"></div><div class="montana lejana"></div><div class="montana"></div>
+ <div class="arbol-fondo a1"></div><div class="arbol-fondo a2"></div><div class="arbol-fondo a3"></div>
+ <div class="cabana"><div class="chimenea"></div><div class="ventana-cabana"></div><div class="puerta"></div></div>
+ <div class="suelo"></div><canvas id="nieve"></canvas>
+ <div class="guirnalda"><i style="left:8%"></i><i style="left:23%"></i><i style="left:39%"></i><i style="left:57%"></i><i style="left:74%"></i><i style="left:91%"></i></div>
+ 
+</div>
+<main id="paginaPrincipal">
+ <h1>La magia de la Navidad</h1>
+ <p class="subtitulo">Una felicitación preparada con cariño, especialmente para ti. ❄️</p>
+
  <p class="saludo" id="saludo">¡Feliz Navidad y familia! Que tengan una bonita Navidad y un feliz Año Nuevo 2027. 🎄✨</p>
  <button class="boton verde" id="verVideo">🎁 Feliz Navidad, presiona aquí 🎁</button>
  <section class="video-box" id="videoBox">
@@ -179,11 +180,11 @@ var luces=$('luces'),colores=['#ff4545','#ffd447','#39dfff','#ff69d4','#79ff8c',
 for(var i=0;i<31;i++){var l=document.createElement('i');l.className='luz';var row=Math.floor(i/7),col=i%7;l.style.left=(18+col*10+((row%2)*4))+'%';l.style.top=(row*19+((col%2)*5))+'%';l.dataset.i=i;luces.appendChild(l)}
 var encendido=false;
 $('encender').addEventListener('click',function(){
- if(encendido)return;encendido=true;$('encender').disabled=true;$('encender').textContent='ENCENDIDO';$('cable').classList.add('activo');
+ if(encendido)return;encendido=true;$('encender').disabled=true;$('encender').textContent='ENCENDIDO';$('encender').style.background='linear-gradient(145deg,#31b77c,#075b3b)';$('cable').classList.add('activo');
  var all=Array.prototype.slice.call(luces.children);
  all.forEach(function(l,i){setTimeout(function(){l.classList.add('prendida');l.style.setProperty('--c',colores[i%colores.length])},1250+i*105)});
  setTimeout(function(){$('estrella').classList.add('brilla')},1250+all.length*105+250);
- setTimeout(function(){window.scrollTo({top:0,behavior:'smooth'})},300);
+ setTimeout(function(){ $('paginaPrincipal').classList.add('visible'); $('bienvenida').classList.add('oculta'); setTimeout(function(){ $('bienvenida').style.display='none'; window.scrollTo({top:0,behavior:'smooth'}); },950); },1250+all.length*105+650);
 });
 $('verVideo').addEventListener('click',function(){var v=$('principal');v.hidden=false;$('placeholder').hidden=true;$('videoBox').classList.add('playing');v.play().catch(function(){$('placeholder').hidden=false;$('placeholder').textContent='Presiona reproducir en el video para comenzar. 🎄'});});
 $('principal').addEventListener('play',function(){$('videoBox').classList.add('playing')});
