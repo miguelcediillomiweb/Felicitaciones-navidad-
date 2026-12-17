@@ -150,7 +150,7 @@ h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3
  <div id="arbol" aria-label="Árbol navideño que se forma progresivamente"></div>
 </section>
 <script>
-(function(){
+document.addEventListener('DOMContentLoaded',function(){
  var b=document.getElementById('btn'),screen=document.getElementById('s1'),frame=document.getElementById('bw'),tree=document.getElementById('arbol'),main=document.getElementById('paginaPrincipal');
  if(!b||!screen||!frame||!tree||!main)return;
  var started=false;
@@ -171,7 +171,7 @@ h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3
   setTimeout(function(){var star=document.getElementById('est');if(star)star.classList.add('on')},finish-650);
   setTimeout(function(){main.classList.add('visible');screen.style.opacity='0';setTimeout(function(){screen.remove();window.scrollTo(0,0)},950)},finish);
  },{once:true});
-})();
+});
 </script>
 
 <div id="escena" aria-hidden="true">
