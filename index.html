@@ -198,7 +198,8 @@ h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id)};
-var params=new URLSearchParams(location.search);\nvar titulo=$('tituloNavidad'),frase='Feliz Navidad y feliz Año Nuevo 2027',paleta=['#ff344f','#ffd447','#35d879','#45d9ff','#ff70c8','#fff2a6'];
+var params=new URLSearchParams(location.search);
+var titulo=$('tituloNavidad'),frase='Feliz Navidad y feliz Año Nuevo 2027',paleta=['#ff344f','#ffd447','#35d879','#45d9ff','#ff70c8','#fff2a6'];
 Array.from(frase).forEach(function(ch,i){if(ch===' '){titulo.appendChild(document.createTextNode(' '));return}var sp=document.createElement('span');sp.className='led-char';sp.textContent=ch;sp.style.setProperty('--led',paleta[i%paleta.length]);sp.style.setProperty('--delay',(i*.085)+'s');titulo.appendChild(sp)});
 var autor=(params.get('autor')||'escuela').toLowerCase()==='miguel'?'miguel':'escuela';
 var nombre=(params.get('para')||params.get('persona')||'').replace(/\s+/g,' ').trim();
