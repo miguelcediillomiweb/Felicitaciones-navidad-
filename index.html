@@ -95,6 +95,20 @@ main{position:relative;z-index:1;text-align:center;padding:30px 16px 0;min-heigh
 @media(max-width:480px){.video-principal{width:100%;border-radius:12px}.video-principal.reproduciendo{transform:scale(1.01)}.contador{transform:scale(.82);margin-bottom:0}.acciones-compartir{grid-template-columns:1fr}.compartir{padding:16px 13px}}
 
 @media(min-width:850px){main{padding-top:22px}.pueblo{height:230px}}
+
+/* Tipografía y detalles navideños de la felicitación */
+@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&display=swap');
+body{font-family:'Cormorant Garamond',Georgia,serif}
+.intro h1,.mensaje,.compartir h2,.despedida h2,.modal-top h2,.pie-autor,.boton-navidad,.boton-santa,.salir,.boton-compartir{font-family:'Mountains of Christmas',cursive}
+.mensaje{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.25;letter-spacing:.02em}
+.nombre-led{display:inline-block;color:#fff9d9;font-family:'Mountains of Christmas',cursive;font-weight:700;letter-spacing:.035em;padding:0 .12em;text-shadow:0 0 4px #fff,0 0 9px #ffdf72,0 0 17px #ffcf42,0 0 27px #e72d48;animation:brilloNombre 1.35s steps(2,end) infinite}
+.nombre-led::before,.nombre-led::after{content:"✦";font-family:serif;font-size:.55em;vertical-align:top;color:#fff4a8;text-shadow:0 0 7px #fff,0 0 13px #ffcf42}
+@keyframes brilloNombre{0%,100%{filter:brightness(1);text-shadow:0 0 4px #fff,0 0 9px #ffdf72,0 0 17px #ffcf42,0 0 27px #e72d48}50%{filter:brightness(1.5);text-shadow:0 0 7px #fff,0 0 15px #fff,0 0 25px #4deaff,0 0 34px #ff3e65}}
+.salir-wrap.salida-final{margin:8px auto 28px}
+.ayuda-salida{margin:8px 0 0;color:#f5e8c8;font-size:.95rem;text-shadow:0 2px 6px #000}
+.boton-volver{margin-top:22px;border:1px solid #ffe6a8;border-radius:999px;padding:12px 20px;background:#f8e4b8;color:#17304c;font-weight:800;font-family:'Mountains of Christmas',cursive;font-size:1.05rem;cursor:pointer;box-shadow:0 5px 22px #0006}
+.volver-negro{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);border:1px solid #ffffff55;border-radius:999px;padding:9px 15px;background:#111;color:#aaa;font-size:.85rem;opacity:.75;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -130,7 +144,6 @@ main{position:relative;z-index:1;text-align:center;padding:30px 16px 0;min-heigh
   <div class="unidad"><strong id="segundos">00</strong><span>Segundos</span></div>
  </div>
  <button class="boton-santa" id="abrirSanta">🎅 ¿Quieres ver dónde va Santa con tu regalo? 🎁</button>
- <div class="salir-wrap"><button class="salir" id="salir">🚪 Salir de la web 🎄</button></div>
 </main>
 
 <svg class="pueblo" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -161,6 +174,10 @@ main{position:relative;z-index:1;text-align:center;padding:30px 16px 0;min-heigh
  <div>Te deseamos felices fiestas 🎄✨🎅</div>
  <div id="creditoAutor">Creado por profesora Beatriz Ayala y Escuela Rafael Ramírez.</div>
 </footer>
+<div class="salir-wrap salida-final">
+ <button class="salir" id="salir">🎄 Terminar visita</button>
+ <p class="ayuda-salida">Cuando quieras, puedes despedirte de esta tarjeta.</p>
+</div>
 
 <div class="modal" id="modalSanta" role="dialog" aria-modal="true" aria-label="Viaje de Santa Claus">
  <div class="modal-caja">
@@ -173,9 +190,10 @@ main{position:relative;z-index:1;text-align:center;padding:30px 16px 0;min-heigh
   <h2>¡Que la magia nunca termine! 🎄</h2>
   <p>Gracias por compartir esta Navidad con nosotros. Que en tu hogar nunca falten el amor, la alegría, la salud y la ilusión. ¡Felices fiestas! 🎁⭐❤️</p>
   <div style="font-size:2rem">🎅 🎄 🦌 🎁 ❄️ ⭐ 🔔 ⛄</div>
+  <button class="boton-volver" id="volverTarjeta">↩ Volver a la tarjeta</button>
  </div>
 </section>
-<div class="tv" id="tv"><div class="tv-linea"></div><div class="tv-punto"></div></div>
+<div class="tv" id="tv"><div class="tv-linea"></div><div class="tv-punto"></div><button class="volver-negro" id="volverDesdeNegro">Volver a la tarjeta</button></div>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -185,7 +203,7 @@ const autor=(parametros.get("autor")||"escuela").toLowerCase()==="miguel"?"migue
 const destinatario=(parametros.get("para")||parametros.get("persona")||"").trim();
 const nombreBonito=s=>s.replace(/\s+/g," ").trim().replace(/(^|\s)\p{L}/gu,m=>m.toUpperCase());
 const nombreVisible=destinatario?nombreBonito(destinatario):"";
-if(nombreVisible){$("mensaje").textContent=`¡Feliz Navidad, ${nombreVisible} y familia! Te deseo que tengan una bonita Navidad y un feliz Año Nuevo 2027. 🎄✨`;}
+if(nombreVisible){const seguro=nombreVisible.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));$("mensaje").innerHTML=`¡Feliz Navidad, <span class="nombre-led">${seguro} y familia</span>! Te deseo que tengan una bonita Navidad y un feliz Año Nuevo 2027. 🎄✨`;}
 $("creditoAutor").textContent=autor==="miguel"?"Creado por Miguel Cedillo, Ruta 5105.":"Creado por profesora Beatriz Ayala y Escuela Rafael Ramírez.";
 const botonCompartir=$("mostrarCompartir"),formCompartir=$("formCompartir"),campoNombre=$("nombreDestinatario"),linkWhatsApp=$("enviarWhatsApp"),copiar=$("copiarEnlace");
 botonCompartir.addEventListener("click",()=>{formCompartir.classList.toggle("visible");if(formCompartir.classList.contains("visible"))campoNombre.focus()});
@@ -210,11 +228,29 @@ $("modalSanta").addEventListener("click",e=>{if(e.target===$("modalSanta"))$("mo
 const fin=new Date("2026-12-24T00:00:00-06:00").getTime();
 function cuenta(){let d=Math.max(0,fin-Date.now());$("dias").textContent=String(Math.floor(d/86400000)).padStart(3,"0");$("horas").textContent=String(Math.floor(d%86400000/3600000)).padStart(2,"0");$("minutos").textContent=String(Math.floor(d%3600000/60000)).padStart(2,"0");$("segundos").textContent=String(Math.floor(d%60000/1000)).padStart(2,"0")}
 cuenta();setInterval(cuenta,1000);
+let temporizadorDespedida=null;
+function volverATarjeta(){
+ if(temporizadorDespedida)clearTimeout(temporizadorDespedida);
+ $("despedida").classList.remove("activa");
+ $("tv").classList.remove("activa");
+ $("despedida").style.display="";
+ $("tv").style.display="";
+ document.querySelectorAll(".copito").forEach(e=>e.remove());
+ window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+$("volverTarjeta").addEventListener("click",volverATarjeta);
+$("volverDesdeNegro").addEventListener("click",volverATarjeta);
 $("salir").addEventListener("click",()=>{
+ $("despedida").style.display="grid";
  $("despedida").classList.add("activa");
  const emojis=["❄️","🎁","🎄","⭐","⛄","🔔","🎅","🦌","✨"];
  for(let i=0;i<65;i++){const e=document.createElement("span");e.className="copito";e.textContent=emojis[Math.floor(Math.random()*emojis.length)];e.style.left=Math.random()*100+"%";e.style.fontSize=(18+Math.random()*25)+"px";e.style.animationDuration=(3+Math.random()*4)+"s";e.style.animationDelay=(Math.random()*2)+"s";e.style.setProperty("--x",(Math.random()*160-80)+"px");$("despedida").appendChild(e)}
- setTimeout(()=>{$("despedida").style.display="none";$("tv").classList.add("activa");document.body.style.background="#000";document.body.innerHTML='<div style="position:fixed;inset:0;background:#000"></div>'},6000);
+ temporizadorDespedida=setTimeout(()=>{
+  $("despedida").classList.remove("activa");
+  $("despedida").style.display="none";
+  $("tv").style.display="flex";
+  $("tv").classList.add("activa");
+ },6000);
 });
 const c=document.createElement("canvas");c.id="nieve";c.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none";document.body.appendChild(c);
 const ctx=c.getContext("2d");let flakes=[],w,h;
