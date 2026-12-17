@@ -183,15 +183,15 @@ const $=id=>document.getElementById(id);
 const parametros=new URLSearchParams(location.search);
 const autor=(parametros.get("autor")||"escuela").toLowerCase()==="miguel"?"miguel":"escuela";
 const destinatario=(parametros.get("para")||parametros.get("persona")||"").trim();
-const nombreBonito=s=>s.replace(/\s+/g," ").trim().replace(/(^|\\s)\\p{L}/gu,m=>m.toUpperCase());
+const nombreBonito=s=>s.replace(/\s+/g," ").trim().replace(/(^|\s)\p{L}/gu,m=>m.toUpperCase());
 const nombreVisible=destinatario?nombreBonito(destinatario):"";
 if(nombreVisible){$("mensaje").textContent=`¡Feliz Navidad, ${nombreVisible} y familia! Te deseo que tengan una bonita Navidad y un feliz Año Nuevo 2027. 🎄✨`;}
 $("creditoAutor").textContent=autor==="miguel"?"Creado por Miguel Cedillo, Ruta 5105.":"Creado por profesora Beatriz Ayala y Escuela Rafael Ramírez.";
 const botonCompartir=$("mostrarCompartir"),formCompartir=$("formCompartir"),campoNombre=$("nombreDestinatario"),linkWhatsApp=$("enviarWhatsApp"),copiar=$("copiarEnlace");
 botonCompartir.addEventListener("click",()=>{formCompartir.classList.toggle("visible");if(formCompartir.classList.contains("visible"))campoNombre.focus()});
-function crearEnlace(){const n=campoNombre.value.replace(/\\s+/g," ").trim();if(!n){$("estadoCompartir").textContent="Escribe primero el nombre de la persona.";campoNombre.focus();return null;}const u=new URL(location.href);u.search="";u.searchParams.set("para",n);u.searchParams.set("autor",autor);return {url:u.toString(),nombre:n};}
+function crearEnlace(){const n=campoNombre.value.replace(/\s+/g," ").trim();if(!n){$("estadoCompartir").textContent="Escribe primero el nombre de la persona.";campoNombre.focus();return null;}const u=new URL(location.href);u.search="";u.searchParams.set("para",n);u.searchParams.set("autor",autor);return {url:u.toString(),nombre:n};}
 campoNombre.addEventListener("input",()=>{const d=crearEnlaceSilencioso();if(d)linkWhatsApp.href="https://wa.me/?text="+encodeURIComponent(`¡Hola! Te comparto esta tarjeta de Navidad para ti, ${d.nombre}. 🎄✨ ${d.url}`)});
-function crearEnlaceSilencioso(){const n=campoNombre.value.replace(/\\s+/g," ").trim();if(!n)return null;const u=new URL(location.href);u.search="";u.searchParams.set("para",n);u.searchParams.set("autor",autor);return {url:u.toString(),nombre:n};}
+function crearEnlaceSilencioso(){const n=campoNombre.value.replace(/\s+/g," ").trim();if(!n)return null;const u=new URL(location.href);u.search="";u.searchParams.set("para",n);u.searchParams.set("autor",autor);return {url:u.toString(),nombre:n};}
 linkWhatsApp.addEventListener("click",e=>{const d=crearEnlace();if(!d){e.preventDefault();return;}linkWhatsApp.href="https://wa.me/?text="+encodeURIComponent(`¡Hola! Te comparto esta tarjeta de Navidad para ti, ${d.nombre}. 🎄✨ ${d.url}`);});
 copiar.addEventListener("click",async()=>{const d=crearEnlace();if(!d)return;try{await navigator.clipboard.writeText(d.url);$("estadoCompartir").textContent="¡Enlace copiado! Ahora pégalo en el chat de WhatsApp."; }catch(e){$("estadoCompartir").textContent="No se pudo copiar automáticamente. Mantén presionado el enlace de WhatsApp o vuelve a intentarlo.";}});
 const colores=["#ff4242","#ffd447","#36d9ff","#ff65d4","#75ff8a","#fff"];
