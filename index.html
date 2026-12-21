@@ -40,6 +40,7 @@ h1,h2,.navidad,.saludo,.boton{font-family:'Mountains of Christmas',cursive}
 h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3px 14px #00142b,0 0 22px #ffd66b;margin:8px 0}
 .subtitulo{font-size:clamp(1.1rem,3vw,1.55rem);color:#f8f0dc;text-shadow:0 2px 8px #00152b;margin:4px 0 18px}
 #saludo{font-size:clamp(1.6rem,5vw,2.7rem);line-height:1.22;color:#fff7d8;text-shadow:0 3px 12px #00152b;max-width:900px;margin:14px auto 20px}
+.ayuda-compartir{max-width:680px;margin:10px auto;color:#f4f7ff;font-size:.96rem;line-height:1.55;text-align:center;text-shadow:0 1px 4px #00152b}
 .nombre-led{font-family:'Mountains of Christmas',cursive;color:#fff9df;display:inline-block;padding:0 .08em;animation:led 1.15s steps(2,end) infinite;text-shadow:0 0 4px #fff,0 0 10px #ffe16a,0 0 18px #ffb52e,0 0 26px #ed3557}
 @keyframes led{50%{filter:brightness(1.7);text-shadow:0 0 7px #fff,0 0 17px #fff,0 0 27px #5be9ff,0 0 38px #f43c70}}
 .panel{background:linear-gradient(145deg,#071a30df,#102e42dc);border:1px solid #f6d88d88;border-radius:22px;padding:clamp(14px,3vw,24px);box-shadow:0 14px 38px #0006;backdrop-filter:blur(7px);margin:18px auto}
@@ -226,7 +227,10 @@ document.addEventListener('DOMContentLoaded',function(){
   <button class="boton verde" id="mostrarCompartir">🎁 Enviar esta tarjeta a alguien más</button>
   <div class="form" id="form">
    <label for="nombre">¿A qué persona va dirigida?</label><input id="nombre" maxlength="50" placeholder="Escribe su nombre, por ejemplo: Vanessa" autocomplete="given-name">
+   <p class="ayuda-compartir">✍️ Escribe el nombre de la persona que recibirá la felicitación. La tarjeta se personalizará automáticamente con ese nombre.</p>
+   <p class="ayuda-compartir">🎄 Puedes enviarla cuantas veces quieras: solo cambia el nombre para preparar una felicitación diferente cada vez.</p>
    <div class="acciones"><a id="whatsapp" href="#" target="_blank" rel="noopener">💬 Enviar por WhatsApp</a><button id="copiar" type="button">🔗 Copiar enlace</button></div>
+   <p class="ayuda-compartir">📲 Pulsa «Enviar por WhatsApp», elige el contacto al que deseas mandarla y comparte el enlace. ¡Así esa persona recibirá su tarjeta personalizada! 🎁</p>
    <p id="estado" aria-live="polite"></p>
   </div>
  </section>
