@@ -12,8 +12,8 @@ button,input{font:inherit}button{cursor:pointer}
 #escena{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(180deg,#07152f 0%,#102d50 48%,#527b98 78%,#d8e9ef 100%)}
 :root{--moon-size:clamp(45px,8vw,95px)}
 .luna{position:absolute;right:12%;top:8%;width:var(--moon-size);aspect-ratio:1;border-radius:50%;background:#fff6d7;box-shadow:0 0 30px 12px #fff5c077,0 0 100px #d5eaff66}
-.santa-lunar{position:absolute;z-index:3;top:calc(8% + var(--moon-size)*.4167);left:calc(88% - var(--moon-size)*.75);width:calc(var(--moon-size)*.5);max-width:none;height:auto;overflow:visible;opacity:0;pointer-events:none;filter:none;animation:paseoSanta 5s linear infinite;will-change:transform,opacity}
-@keyframes paseoSanta{0%,12%{opacity:0;transform:translateX(-8px)}20%{opacity:1;transform:translateX(-4px)}50%{opacity:1;transform:translateX(4px)}58%,100%{opacity:0;transform:translateX(8px)}}
+.santa-lunar{position:absolute;z-index:3;top:calc(8% + var(--moon-size)*.34);left:calc(88% - var(--moon-size)*1.15);width:calc(var(--moon-size)*1.15);max-width:none;height:auto;overflow:visible;opacity:0;pointer-events:none;filter:none;animation:paseoSanta 6s linear infinite;will-change:transform,opacity}
+@keyframes paseoSanta{0%{opacity:0;transform:translateX(0)}7%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translateX(calc(var(--moon-size)*2.05))}}
 .montana{position:absolute;bottom:20%;width:120%;height:45%;left:-10%;background:#294c70;clip-path:polygon(0 100%,0 65%,16% 20%,29% 70%,46% 8%,62% 65%,78% 24%,100% 72%,100% 100%);opacity:.85}
 .montana.lejana{bottom:24%;background:#aec8d8;opacity:.48;transform:scaleX(-1) scaleY(.8)}
 .suelo{position:absolute;bottom:0;width:100%;height:25%;background:linear-gradient(#eff8fa,#c8dfe9)}
@@ -206,16 +206,12 @@ document.addEventListener('DOMContentLoaded',function(){
 
  <button class="boton verde" id="verVideo">🎁 Pulsa aquí para ver un mensaje navideño 🎁</button>
   <video class="video-mensaje" id="principal" controls playsinline preload="none" hidden><source src="videos/video%203.mp4" type="video/mp4"></video>
- <section class="contador-extra" aria-label="Cuenta regresiva adicional">
+ <section class="contador-extra" aria-label="Cuenta regresiva para Navidad">
   <h2 class="navidad">La Navidad está cerca. ¡Sigamos el conteo!</h2>
   <div class="contador">
-   <div class="unidad"><strong id="diasExtra">000</strong><span>Días</span></div><div class="unidad"><strong id="horasExtra">00</strong><span>Horas</span></div><div class="unidad"><strong id="minutosExtra">00</strong><span>Minutos</span></div><div class="unidad"><strong id="segundosExtra">00</strong><span>Segundos</span></div>
+   <div class="unidad"><strong id="dias">000</strong><span>Días</span></div><div class="unidad"><strong id="horas">00</strong><span>Horas</span></div><div class="unidad"><strong id="minutos">00</strong><span>Minutos</span></div><div class="unidad"><strong id="segundos">00</strong><span>Segundos</span></div>
   </div>
  </section>
-
- <div class="contador" aria-label="Cuenta regresiva para Navidad">
-  <div class="unidad"><strong id="dias">000</strong><span>Días</span></div><div class="unidad"><strong id="horas">00</strong><span>Horas</span></div><div class="unidad"><strong id="minutos">00</strong><span>Minutos</span></div><div class="unidad"><strong id="segundos">00</strong><span>Segundos</span></div>
- </div>
  <button class="boton azul" id="santa">🎅🏠 ¡Descubre qué tan cerca está Santa de tu casa! 🌎🎁</button>
  <svg class="pueblo" viewBox="0 0 800 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <path fill="#152e49" d="M0 240V115l65-65 65 65v125zm180 0V90l75-75 75 75v150zm210 0V125l60-60 60 60v115zm180 0V95l70-70 70 70v145z"/>
@@ -280,7 +276,7 @@ $('verVideo').addEventListener('click',function(){var v=$('principal');if(v.hidd
  $('santa').addEventListener('click',function(){$('modal').classList.add('open')});$('cerrar').addEventListener('click',function(){$('modal').classList.remove('open')});
 $('modal').addEventListener('click',function(e){if(e.target===$('modal'))$('modal').classList.remove('open')});
 var end=new Date('2026-12-24T00:00:00-06:00').getTime();
-function countdown(){var t=Math.max(0,end-Date.now()),d=String(Math.floor(t/86400000)).padStart(3,'0'),h=String(Math.floor(t%86400000/3600000)).padStart(2,'0'),m=String(Math.floor(t%3600000/60000)).padStart(2,'0'),ss=String(Math.floor(t%60000/1000)).padStart(2,'0');[['dias','diasExtra',d],['horas','horasExtra',h],['minutos','minutosExtra',m],['segundos','segundosExtra',ss]].forEach(function(a){$(a[0]).textContent=a[2];$(a[1]).textContent=a[2]})}
+function countdown(){var t=Math.max(0,end-Date.now()),d=String(Math.floor(t/86400000)).padStart(3,'0'),h=String(Math.floor(t%86400000/3600000)).padStart(2,'0'),m=String(Math.floor(t%3600000/60000)).padStart(2,'0'),ss=String(Math.floor(t%60000/1000)).padStart(2,'0');[['dias',d],['horas',h],['minutos',m],['segundos',ss]].forEach(function(a){$(a[0]).textContent=a[1]})}
 countdown();setInterval(countdown,1000);
 var form=$('form'),input=$('nombre'),wa=$('whatsapp');
 $('mostrarCompartir').addEventListener('click',function(){form.classList.toggle('visible');if(form.classList.contains('visible'))input.focus()});
