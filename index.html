@@ -101,7 +101,7 @@ h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3
 .compartir p{font-size:1.15rem;margin:8px 0 13px}
 .form{display:none;max-width:430px;margin:14px auto 0;text-align:left}.form.visible{display:block}.form label{display:block;color:#ffe6a8;margin-bottom:7px;font-weight:bold}
 .form input{width:100%;padding:13px;border-radius:11px;border:1px solid #fff8;background:#ffffff13;color:white;font-size:1rem}.form input::placeholder{color:#d1d9e4}
-.acciones{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.acciones a,.acciones button{display:flex;align-items:center;justify-content:center;min-height:45px;border:0;border-radius:11px;padding:10px;background:#168653;color:#fff;font-weight:bold;text-decoration:none}.acciones button{background:#284e87}
+.acciones{display:grid;grid-template-columns:1fr;gap:9px;margin-top:10px}.acciones a,.acciones button{display:flex;align-items:center;justify-content:center;min-height:45px;border:0;border-radius:11px;padding:10px;background:#168653;color:#fff;font-weight:bold;text-decoration:none}.acciones button{background:#284e87}
 #estado{min-height:1.2em;color:#ffe6a8;font-size:.95rem}
 .creditos{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;gap:1px;text-align:center;padding:6px 10px calc(7px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#07152fef,#020914f7);border-top:1px solid #ffe6a066;backdrop-filter:blur(9px);color:#fff;font-size:clamp(.76rem,2.8vw,.98rem);line-height:1.22;text-shadow:0 1px 5px #000;font-weight:700}.creditos div:first-child{font-family:'Mountains of Christmas',cursive;font-size:clamp(1rem,3.5vw,1.25rem);color:#ffe6a8}.creditos div:nth-child(2){color:#b9f0d2}.creditos div:nth-child(3){color:#f4f7ff}
 .salir-area{text-align:center;padding:0 12px 30px}.salir-area p{margin:8px;color:#fff1d3}
@@ -229,7 +229,7 @@ document.addEventListener('DOMContentLoaded',function(){
    <label for="nombre">¿A qué persona va dirigida?</label><input id="nombre" maxlength="50" placeholder="Escribe su nombre, por ejemplo: Vanessa" autocomplete="given-name">
    <p class="ayuda-compartir">✍️ Escribe el nombre de la persona que recibirá la felicitación. La tarjeta se personalizará automáticamente con ese nombre.</p>
    <p class="ayuda-compartir">🎄 Puedes enviarla cuantas veces quieras: solo cambia el nombre para preparar una felicitación diferente cada vez.</p>
-   <div class="acciones"><a id="whatsapp" href="#" target="_blank" rel="noopener">💬 Enviar por WhatsApp</a><button id="copiar" type="button">🔗 Copiar enlace</button></div>
+   <div class="acciones"><a id="whatsapp" href="#" target="_blank" rel="noopener">💬 Enviar por WhatsApp</a></div>
    <p class="ayuda-compartir">📲 Pulsa «Enviar por WhatsApp», elige el contacto al que deseas mandarla y comparte el enlace. ¡Así esa persona recibirá su tarjeta personalizada! 🎁</p>
    <p id="estado" aria-live="polite"></p>
   </div>
@@ -288,7 +288,6 @@ function shareData(){var n=input.value.replace(/\s+/g,' ').trim();if(!n){$('esta
 input.addEventListener('input',function(){var d=shareDataQuiet();if(d)wa.href='https://wa.me/?text='+encodeURIComponent('¡Hola! Te comparto esta tarjeta navideña para '+d.name+' y toda tu familia. 🎄✨ '+d.url)});
 function shareDataQuiet(){var n=input.value.replace(/\s+/g,' ').trim();if(!n)return null;var u=new URL(location.href);u.search='';u.searchParams.set('para',n);u.searchParams.set('autor',autor);return{url:u.toString(),name:n}}
 wa.addEventListener('click',function(e){var d=shareData();if(!d){e.preventDefault();return}wa.href='https://wa.me/?text='+encodeURIComponent('¡Hola! Te comparto esta tarjeta navideña para '+d.name+' y toda tu familia. 🎄✨ '+d.url)});
-$('copiar').addEventListener('click',async function(){var d=shareData();if(!d)return;try{await navigator.clipboard.writeText(d.url);$('estado').textContent='¡Enlace copiado! Ahora pégalo en el chat de WhatsApp.'}catch(e){input.focus();input.select();$('estado').textContent='Mantén presionado el texto seleccionado y elige Copiar.'}});
 var timer=null;
 function volver(){if(timer)clearTimeout(timer);$('despedida').classList.remove('active');$('tv').classList.remove('active');$('tv').style.display='none';$('despedida').style.display='none';document.querySelectorAll('.copito').forEach(function(x){x.remove()});window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
 $('volver').addEventListener('click',volver);$('volverNegro').addEventListener('click',volver);
