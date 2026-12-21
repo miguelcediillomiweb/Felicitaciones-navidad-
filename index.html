@@ -77,9 +77,12 @@ h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3
 .boton.verde{background:linear-gradient(135deg,#168653,#075232)}
 .boton.azul{background:linear-gradient(135deg,#2a5da6,#102d64)}
 #verVideo{margin:5px auto 12px}
-.video-box{width:100%;max-width:100%;aspect-ratio:16/9;position:relative;background:#020813;border:2px solid #f4d78b;border-radius:17px;overflow:hidden;box-shadow:0 15px 40px #0009;transition:transform .4s,box-shadow .4s}
-.video-box.playing{transform:scale(1.025);box-shadow:0 20px 55px #000c,0 0 28px #f4d78b66}
-.video-box video{width:100%;height:100%;object-fit:contain;background:#020813;display:block}
+.video-modal{position:fixed;inset:0;z-index:75;display:none;place-items:center;padding:2vh 1vw;background:#000f;backdrop-filter:blur(7px)}
+.video-modal.open{display:grid}
+.video-modal-box{position:relative;width:min(98vw,1500px);height:min(94dvh,900px);display:grid;place-items:center;background:#000;border:1px solid #f4d78b;border-radius:12px;overflow:hidden;box-shadow:0 0 45px #000}
+.video-modal video{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:#000}
+.video-close{position:absolute;top:12px;right:12px;z-index:4;width:48px;height:48px;border:2px solid #fff;border-radius:50%;background:#a92338;color:#fff;font-size:2rem;line-height:1;box-shadow:0 3px 15px #000b}
+@media(max-width:600px){.video-modal{padding:0}.video-modal-box{width:100vw;height:100dvh;border:0;border-radius:0}.video-close{top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px}}
 #placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:#fff1ca;font-size:1.15rem;font-family:'Mountains of Christmas',cursive}
 .contador{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:18px auto 15px;transform:none;transform-origin:top center;position:relative;z-index:2}
 .unidad{min-width:76px;padding:10px 12px;border:1px solid #ffe6a0aa;border-radius:12px;background:#06152df2;backdrop-filter:blur(5px);box-shadow:0 5px 16px #0006}
@@ -198,10 +201,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
  <button class="boton verde" id="verVideo">🎁 Feliz Navidad, presiona aquí 🎁</button>
- <section class="video-box" id="videoBox">
-  <video id="principal" controls playsinline preload="none" hidden><source src="videos/video%203.mp4" type="video/mp4"></video>
-  <div id="placeholder" hidden></div>
- </section>
+
  <div class="contador" aria-label="Cuenta regresiva para Navidad">
   <div class="unidad"><strong id="dias">000</strong><span>Días</span></div><div class="unidad"><strong id="horas">00</strong><span>Horas</span></div><div class="unidad"><strong id="minutos">00</strong><span>Minutos</span></div><div class="unidad"><strong id="segundos">00</strong><span>Segundos</span></div>
  </div>
@@ -226,7 +226,8 @@ document.addEventListener('DOMContentLoaded',function(){
  <footer class="creditos"><div>Hecho con todo el 💓</div><div>Te deseamos felices fiestas 🎄✨🎅</div><div id="credito">Creado por profesora Beatriz Ayala y Escuela Rafael Ramírez.</div></footer>
  <section class="salir-area"><button class="boton" id="salir">🎄 Terminar visita</button></section>
 </main>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Recorrido de Santa Claus"><div class="modal-box"><div class="modal-top"><span>🎅 El recorrido de Santa Claus</span><button class="close" id="cerrar" aria-label="Cerrar">×</button></div><iframe class="mapa" src="https://www.noradsanta.org/embed.html" title="Mapa del recorrido de Santa Claus" allowfullscreen loading="lazy"></iframe></div></div>
+<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Felicitación navideña en video"><div class="video-modal-box"><button class="video-close" id="cerrarVideo" aria-label="Cerrar video">×</button><video id="principal" controls playsinline preload="none"><source src="videos/video%203.mp4" type="video/mp4"></video></div></div>
+ <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Recorrido de Santa Claus"><div class="modal-box"><div class="modal-top"><span>🎅 El recorrido de Santa Claus</span><button class="close" id="cerrar" aria-label="Cerrar">×</button></div><iframe class="mapa" src="https://www.noradsanta.org/embed.html" title="Mapa del recorrido de Santa Claus" allowfullscreen loading="lazy"></iframe></div></div>
 <section class="despedida" id="despedida"><div class="despedida-contenido"><h2>¡Que la magia de la Navidad te acompañe! 🎄</h2><p id="textoDespedida">Gracias por compartir este momento. Que en tu hogar nunca falten el amor, la alegría y la ilusión. ¡Felices fiestas! 🎁⭐❤️</p><div style="font-size:2.2rem">🎅 🎄 🦌 🎁 ❄️ ⭐ 🔔 ⛄</div><button class="boton volver" id="volver">↩ Volver a la tarjeta</button></div></section>
 <div class="tv" id="tv"><div class="tv-line"></div><div class="tv-dot"></div><button class="volver" id="volverNegro">Volver a la tarjeta</button></div>
 <script>
@@ -264,9 +265,12 @@ App.encenderArbol=function(alTerminar){
  setTimeout(function(){if(typeof alTerminar==='function')alTerminar()},t0+F.length*paso+1000);
 };
 App.arbol();
-$('verVideo').addEventListener('click',function(){var v=$('principal');v.hidden=false;$('placeholder').hidden=true;$('videoBox').classList.add('playing');v.play().catch(function(){$('placeholder').hidden=false;$('placeholder').textContent='Presiona reproducir en el video para comenzar. 🎄'});});
-$('principal').addEventListener('play',function(){$('videoBox').classList.add('playing')});
-$('principal').addEventListener('pause',function(){$('videoBox').classList.remove('playing')});
+function abrirVideo(){var v=$('principal');$('videoModal').classList.add('open');document.body.style.overflow='hidden';var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});}
+function cerrarVideo(){var v=$('principal');v.pause();$('videoModal').classList.remove('open');document.body.style.overflow='';}
+$('verVideo').addEventListener('click',abrirVideo);
+$('cerrarVideo').addEventListener('click',cerrarVideo);
+$('videoModal').addEventListener('click',function(e){if(e.target===$('videoModal'))cerrarVideo()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('videoModal').classList.contains('open'))cerrarVideo()});
 $('santa').addEventListener('click',function(){$('modal').classList.add('open')});$('cerrar').addEventListener('click',function(){$('modal').classList.remove('open')});
 $('modal').addEventListener('click',function(e){if(e.target===$('modal'))$('modal').classList.remove('open')});
 var end=new Date('2026-12-24T00:00:00-06:00').getTime();
