@@ -399,6 +399,10 @@ function iniciarMusica(){
  if(mp&&mp.catch)mp.catch(function(){});
  iniciarRisaProgramada();
 }
+// Respaldo para repetir la música si el navegador no respeta el bucle nativo.
+musica.addEventListener('ended',function(){
+ if(audioActivo&&!videoEnCurso&&!document.hidden){musica.currentTime=0;iniciarMusica();}
+});
 $('btn').addEventListener('click',function(){audioActivo=true;iniciarMusica();},{once:true});
 function pausarPorVideo(){
  videoEnCurso=true;detenerRisa();musica.pause();
@@ -411,13 +415,14 @@ $('principal').addEventListener('play',pausarPorVideo);
 // La pausa manual del reproductor NO reactiva el audio: se mantiene en silencio
 // hasta que el video termina o el usuario cierra el reproductor.
 $('principal').addEventListener('ended',reanudarTrasVideo);
-$('verVideo').addEventListener('click',function(){var v=$('principal');if(v.hidden){v.hidden=false;videoEnCurso=true;detenerRisa();musica.pause();var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});setTimeout(function(){v.scrollIntoView({behavior:'smooth',block:'center'});},100);}else{v.pause();v.currentTime=0;v.hidden=true;reanudarTrasVideo();}});
+$('verVideo').addEventListener('click',function(){var v=$('principal');if(v.hidden){v.hidden=false;videoEnCurso=true;detenerRisa();musica.pause();var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;reanudarTrasVideo();});setTimeout(function(){v.scrollIntoView({behavior:'smooth',block:'center'});},100);}else{v.pause();v.currentTime=0;v.hidden=true;reanudarTrasVideo();}});
 document.addEventListener('visibilitychange',function(){
  if(document.hidden){detenerRisa();musica.pause();}
  else if(audioActivo&&!videoEnCurso)iniciarMusica();
 });
 window.addEventListener('pagehide',detenerTodoAudio);
 window.addEventListener('beforeunload',detenerTodoAudio);
+window.addEventListener('freeze',detenerTodoAudio);
 
  $('santa').addEventListener('click',function(){$('modal').classList.add('open')});$('cerrar').addEventListener('click',function(){$('modal').classList.remove('open')});
 $('modal').addEventListener('click',function(e){if(e.target===$('modal'))$('modal').classList.remove('open')});
