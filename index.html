@@ -359,6 +359,7 @@ function iniciarMusica(){
  if(mp&&mp.catch)mp.catch(function(){});
  iniciarRisaProgramada();
 }
+$('btn').addEventListener('click',function(){audioActivo=true;iniciarMusica();},{once:true});
 function pausarPorVideo(){
  videoEnCurso=true;detenerRisa();musica.pause();
 }
