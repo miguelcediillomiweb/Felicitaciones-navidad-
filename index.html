@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded',function(){
    saludo.classList.add('activo');
    setTimeout(function(){
     saludo.classList.remove('activo');
-    main.classList.add('visible');audioActivo=true;iniciarMusica();screen.style.opacity='0';
+    main.classList.add('visible');screen.style.opacity='0';
     setTimeout(function(){screen.remove();saludo.remove();window.scrollTo(0,0)},950);
    },6500);
   },finish);
