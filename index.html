@@ -117,6 +117,22 @@ h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3
 .volver{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);border:1px solid #fff8;border-radius:999px;padding:9px 16px;background:#111;color:#eee;z-index:3}
 @media(max-width:540px){main{width:calc(100% - 18px);padding-top:16px}.switch-area{gap:12px}.arbol-grande{width:160px;height:220px}.interruptor{width:96px;height:132px}.boton-switch{inset:10px 10px 15px}.acciones{grid-template-columns:1fr}.video-box.playing{transform:scale(1.012)}.contador{transform:scale(.84)}.marco{inset:4px;border-width:7px}.cabana{right:8%;bottom:13%}}
 
+
+/* Alineación y detalles animados de iconos */
+.boton,#santa{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,620px);min-height:54px;margin:10px auto;padding:12px 16px;text-align:center;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+#verVideo{margin:8px auto 14px}
+#santa{margin:8px auto 16px}
+#mostrarCompartir{margin:12px auto}
+.texto-boton{display:block;flex:0 1 auto;min-width:0;text-align:center}
+.emoji-vivo{position:relative;z-index:3;display:inline-block;flex:none;font-size:1.2em;filter:drop-shadow(0 0 5px #fff3b0);animation:emojiTintinea 1.8s ease-in-out infinite}
+.emoji-vivo:nth-of-type(2){animation-delay:.45s}
+@keyframes emojiTintinea{0%,100%{transform:translateY(0) rotate(0) scale(1);filter:drop-shadow(0 0 3px #fff3b0)}25%{transform:translateY(-3px) rotate(-8deg) scale(1.08);filter:drop-shadow(0 0 9px #fff)}50%{transform:translateY(0) rotate(5deg) scale(1);filter:drop-shadow(0 0 5px #ff6c87)}75%{transform:translateY(-2px) rotate(-3deg) scale(1.05)}}
+.regalo{animation:emojiTintinea 1.8s ease-in-out infinite}
+.compartir{text-align:center}
+.compartir h2,.compartir p,.ayuda-compartir{text-align:center}
+.acciones a,.acciones button{text-align:center;line-height:1.25;white-space:normal}
+@media(max-width:540px){.boton,#santa{width:100%;min-height:56px;padding:12px 13px;gap:8px;font-size:clamp(1rem,4.1vw,1.12rem)}.texto-boton{max-width:calc(100% - 42px)}}
+
 /* Botones y contador con marco neón rojo móvil y nieve interior */
 @keyframes neonGira{to{transform:rotate(360deg)}}
 @keyframes nieveBoton{to{background-position:18px 34px, -12px 27px, 7px 42px}}
@@ -269,7 +285,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <p id="dedicatoria" class="dedicatoria">Para ti y toda tu familia</p>
 
 
- <button class="boton verde" id="verVideo">🎁 Pulsa aquí para ver un mensaje navideño 🎁</button>
+ <button class="boton verde" id="verVideo"><span class="emoji-vivo">🎁</span><span class="texto-boton">Pulsa aquí para ver un mensaje navideño</span></button>
   <video class="video-mensaje" id="principal" controls playsinline preload="none" hidden><source src="videos/video%203.mp4" type="video/mp4"></video>
  <section class="contador-extra" aria-label="Cuenta regresiva para Navidad">
   <h2 class="navidad">¡La Navidad está cada vez más cerca!</h2>
@@ -280,7 +296,7 @@ document.addEventListener('DOMContentLoaded',function(){
    <div class="unidad"><strong id="segundos">00</strong><span>Segundos</span></div>
   </div>
  </section>
- <button class="boton azul" id="santa">🎅🏠 ¡Descubre qué tan cerca está Santa de tu casa! 🌎🎁</button>
+ <button class="boton azul" id="santa"><span class="emoji-vivo">🎅🏻</span><span class="texto-boton">¡Descubre qué tan cerca está Santa de tu casa!</span><span class="emoji-vivo">🌎🎁</span></button>
  <svg class="pueblo" viewBox="0 0 800 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <path fill="#152e49" d="M0 240V115l65-65 65 65v125zm180 0V90l75-75 75 75v150zm210 0V125l60-60 60 60v115zm180 0V95l70-70 70 70v145z"/>
   <path fill="#f5fbff" d="M-8 118L65 45l73 73-14 0-59-58-59 58zm180-28 83-83 83 83-14 0-69-69-69 69zm202 38 76-76 76 76-14 0-62-62-62 62zm180-30 78-78 78 78-14 0-64-64-64 64z"/>
@@ -291,7 +307,7 @@ document.addEventListener('DOMContentLoaded',function(){
  <section class="panel compartir" aria-label="Compartir felicitación">
   <div class="regalo">🎁</div><h2>¿Te gustó esta tarjeta?</h2>
   <p>¡Envía esta tarjeta a alguien más y comparte un poquito de alegría navideña!</p>
-  <button class="boton verde" id="mostrarCompartir">🎁 Enviar esta tarjeta a alguien más</button>
+  <button class="boton verde" id="mostrarCompartir"><span class="emoji-vivo">🎁</span><span class="texto-boton">Enviar esta tarjeta a alguien más</span></button>
   <div class="form" id="form">
    <label for="nombre">¿A qué persona va dirigida?</label><input id="nombre" maxlength="50" placeholder="Escribe su nombre, por ejemplo: Vanessa" autocomplete="given-name">
    <p class="ayuda-compartir">✍️ Escribe el nombre de la persona que recibirá la felicitación. La tarjeta se personalizará automáticamente con ese nombre.</p>
