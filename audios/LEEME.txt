@@ -1,0 +1,8 @@
+Carpeta de audio de la tarjeta navideña.
+
+Coloca aquí estos dos archivos:
+- musica-fondo.mp3  (canción ambiental)
+- risa-santa.mp3    (risa de Santa Claus)
+
+La música y la risa se pausarán mientras se reproduce el video principal.
+La risa se programará para sonar cada 10 segundos únicamente cuando no haya video reproduciéndose.
