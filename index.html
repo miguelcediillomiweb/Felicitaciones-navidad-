@@ -405,7 +405,11 @@ function pausarPorVideo(){
 }
 function reanudarTrasVideo(){
  videoEnCurso=false;
- if(audioActivo&&!document.hidden)iniciarMusica();
+ if(!audioActivo||document.hidden)return;
+ // Reanudar explícitamente la canción pausada al terminar el video.
+ var mp=musica.play();
+ if(mp&&mp.catch)mp.catch(function(){});
+ iniciarRisaProgramada();
 }
 $('principal').addEventListener('play',pausarPorVideo);
 // La pausa manual del reproductor NO reactiva el audio: se mantiene en silencio
