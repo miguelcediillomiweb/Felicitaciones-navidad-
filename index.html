@@ -119,6 +119,18 @@ h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3
 @keyframes apaga{0%{transform:scaleY(1);opacity:1}65%{transform:scaleY(.012);opacity:1}100%{transform:scaleY(.012) scaleX(0);opacity:0}}@keyframes dot{to{opacity:0;transform:scale(.1)}}
 .volver{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);border:1px solid #fff8;border-radius:999px;padding:9px 16px;background:#111;color:#eee;z-index:3}
 @media(max-width:540px){main{width:calc(100% - 18px);padding-top:16px}.switch-area{gap:12px}.arbol-grande{width:160px;height:220px}.interruptor{width:96px;height:132px}.boton-switch{inset:10px 10px 15px}.acciones{grid-template-columns:1fr}.video-box.playing{transform:scale(1.012)}.contador{transform:scale(.84)}.marco{inset:4px;border-width:7px}.cabana{right:8%;bottom:13%}}
+
+/* Botones y contador con marco neón rojo móvil y nieve interior */
+@keyframes neonGira{to{transform:rotate(360deg)}}
+@keyframes nieveBoton{to{background-position:18px 34px, -12px 27px, 7px 42px}}
+.boton,#santa,.acciones a,.acciones button{position:relative;isolation:isolate;overflow:hidden;border:1px solid #ff667b;box-shadow:0 0 7px #ff1e43,0 0 16px #ff1744aa,0 7px 20px #0006}
+.boton:before,#santa:before,.acciones a:before,.acciones button:before{content:"";position:absolute;inset:-2px;padding:2px;border-radius:inherit;background:conic-gradient(from 0deg,transparent 0 65%,#fff 72%,#ff263f 78%,#ff9baa 82%,transparent 90% 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:neonGira 2.4s linear infinite;pointer-events:none;z-index:2}
+.boton:after,#santa:after,.acciones a:after,.acciones button:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),radial-gradient(2px 2px at 68% 38%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 38% 78%,#dff8ff 98%,transparent);background-size:47px 53px,61px 67px,39px 49px;animation:nieveBoton 3.5s linear infinite;opacity:.78}
+.boton>* ,#santa>*{position:relative;z-index:3}
+.contador-extra{border:1px solid #ff6579;box-shadow:0 0 7px #ff2447,0 0 17px #ff174477,0 8px 24px #001b1870;background-image:radial-gradient(2px 2px at 13% 22%,#fff 98%,transparent),radial-gradient(2px 2px at 73% 39%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 42% 82%,#e8faff 98%,transparent),linear-gradient(145deg,#075b3cF2,#063b32F2);background-size:53px 57px,67px 71px,43px 49px,100% 100%;animation:nieveBoton 4s linear infinite}
+.contador-extra:after{content:"";position:absolute;inset:-2px;padding:2px;border-radius:inherit;background:conic-gradient(from 0deg,transparent 0 65%,#fff 72%,#ff263f 78%,#ff9baa 82%,transparent 90% 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:neonGira 2.8s linear infinite;pointer-events:none;z-index:3}
+.contador-extra h2,.contador-extra .contador{position:relative;z-index:2}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 /* Pantalla inicial negra y botón de encendido original */
 #s1{position:fixed;inset:0;z-index:100;background:#000;overflow:hidden;transition:opacity .9s ease}
@@ -264,7 +276,6 @@ document.addEventListener('DOMContentLoaded',function(){
   <video class="video-mensaje" id="principal" controls playsinline preload="none" hidden><source src="videos/video%203.mp4" type="video/mp4"></video>
  <section class="contador-extra" aria-label="Cuenta regresiva para Navidad">
   <h2 class="navidad">¡La Navidad está cada vez más cerca!</h2>
-  <div class="santa-vuelo" aria-hidden="true"><span>🎅🏻🛷🦌</span></div>
   <div class="contador" aria-live="off">
    <div class="unidad"><strong id="dias">000</strong><span>Días</span></div>
    <div class="unidad"><strong id="horas">00</strong><span>Horas</span></div>
@@ -382,7 +393,7 @@ window.addEventListener('beforeunload',detenerTodoAudio);
  $('santa').addEventListener('click',function(){$('modal').classList.add('open')});$('cerrar').addEventListener('click',function(){$('modal').classList.remove('open')});
 $('modal').addEventListener('click',function(e){if(e.target===$('modal'))$('modal').classList.remove('open')});
 var end=new Date('2026-12-24T00:00:00-06:00').getTime();
-function countdown(){var t=Math.max(0,end-Date.now()),d=String(Math.floor(t/86400000)).padStart(3,'0'),h=String(Math.floor(t%86400000/3600000)).padStart(2,'0'),m=String(Math.floor(t%3600000/60000)).padStart(2,'0'),ss=String(Math.floor(t%60000/1000)).padStart(2,'0');[['dias',d],['horas',h],['minutos',m],['segundos',ss]].forEach(function(a){$(a[0]).textContent=a[1]})}
+function countdown(){var t=Math.max(0,end-Date.now()),d=String(Math.ceil(t/86400000)).padStart(3,'0'),h=String(Math.floor(t%86400000/3600000)).padStart(2,'0'),m=String(Math.floor(t%3600000/60000)).padStart(2,'0'),ss=String(Math.floor(t%60000/1000)).padStart(2,'0');[['dias',d],['horas',h],['minutos',m],['segundos',ss]].forEach(function(a){$(a[0]).textContent=a[1]})}
 countdown();setInterval(countdown,1000);
 var form=$('form'),input=$('nombre'),wa=$('whatsapp');
 $('mostrarCompartir').addEventListener('click',function(){form.classList.toggle('visible');if(form.classList.contains('visible'))input.focus()});
