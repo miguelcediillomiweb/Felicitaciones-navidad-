@@ -92,7 +92,7 @@ h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3
 .contador-extra h2{font-size:clamp(1rem,3.5vw,1.35rem);line-height:1.25;color:#fff1c6;text-shadow:0 2px 8px #00152b;margin:0 0 10px}
 .contador{display:flex;justify-content:center;gap:7px;flex-wrap:nowrap;margin:0 auto;position:relative;z-index:2}
 .unidad{flex:1;min-width:0;max-width:105px;padding:8px 4px 7px;border:1px solid #ffe6a077;border-radius:10px;background:#06152dba;box-shadow:0 3px 10px #0004}
-.unidad strong{display:block;color:#ffe39b;font:700 clamp(1.05rem,4vw,1.45rem) system-ui;font-variant-numeric:tabular-nums;line-height:1.2}
+.unidad strong{display:block;color:#ffe39b;font:700 clamp(1.05rem,4vw,1.45rem) 'Mountains of Christmas',cursive;font-variant-numeric:tabular-nums;line-height:1.2;text-shadow:0 1px 7px #ffe6a066}
 .unidad span{display:block;margin-top:3px;color:#fff;font:600 clamp(.53rem,2vw,.65rem) system-ui;letter-spacing:.04em;text-transform:uppercase}
 .santa-vuelo{position:relative;height:38px;margin:0 auto 5px;overflow:hidden}
 .santa-vuelo span{position:absolute;left:-70px;top:1px;font-size:27px;white-space:nowrap;filter:drop-shadow(0 2px 3px #001)}
@@ -339,8 +339,8 @@ App.arbol();
 // Audio ambiental y risa de Santa: ambos quedan silenciados durante el video.
 var musica=new Audio('audios/navidad%20web.mp3');
 var risa=new Audio('audios/risa.mp3');
-musica.loop=true;musica.preload='auto';musica.volume=0.55;
-risa.preload='auto';risa.volume=0.85;
+musica.loop=true;musica.preload='auto';musica.volume=0.70;
+risa.preload='auto';risa.volume=0.70;
 var audioActivo=false,temporizadorRisa=null,videoEnCurso=false;
 function detenerRisa(){if(temporizadorRisa){clearInterval(temporizadorRisa);temporizadorRisa=null;}risa.pause();risa.currentTime=0;}
 function detenerTodoAudio(){audioActivo=false;detenerRisa();musica.pause();musica.currentTime=0;}
@@ -368,9 +368,10 @@ function reanudarTrasVideo(){
  if(audioActivo&&!document.hidden)iniciarMusica();
 }
 $('principal').addEventListener('play',pausarPorVideo);
-$('principal').addEventListener('pause',function(){if(videoEnCurso)reanudarTrasVideo()});
+// La pausa manual del reproductor NO reactiva el audio: se mantiene en silencio
+// hasta que el video termina o el usuario cierra el reproductor.
 $('principal').addEventListener('ended',reanudarTrasVideo);
-$('verVideo').addEventListener('click',function(){var v=$('principal');if(v.hidden){v.hidden=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});setTimeout(function(){v.scrollIntoView({behavior:'smooth',block:'center'});},100);}else{v.pause();v.currentTime=0;v.hidden=true;reanudarTrasVideo();}});
+$('verVideo').addEventListener('click',function(){var v=$('principal');if(v.hidden){v.hidden=false;videoEnCurso=true;detenerRisa();musica.pause();var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});setTimeout(function(){v.scrollIntoView({behavior:'smooth',block:'center'});},100);}else{v.pause();v.currentTime=0;v.hidden=true;reanudarTrasVideo();}});
 document.addEventListener('visibilitychange',function(){
  if(document.hidden){detenerRisa();musica.pause();}
  else if(audioActivo&&!videoEnCurso)iniciarMusica();
