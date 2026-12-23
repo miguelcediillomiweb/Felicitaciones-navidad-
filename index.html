@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded',function(){
    saludo.classList.add('activo');
    setTimeout(function(){
     saludo.classList.remove('activo');
-    main.classList.add('visible');screen.style.opacity='0';
+    main.classList.add('visible');audioActivo=true;iniciarMusica();screen.style.opacity='0';
     setTimeout(function(){screen.remove();saludo.remove();window.scrollTo(0,0)},950);
    },6500);
   },finish);
@@ -335,7 +335,48 @@ App.encenderArbol=function(alTerminar){
  setTimeout(function(){if(typeof alTerminar==='function')alTerminar()},t0+F.length*paso+1000);
 };
 App.arbol();
-$('verVideo').addEventListener('click',function(){var v=$('principal');if(v.hidden){v.hidden=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});setTimeout(function(){v.scrollIntoView({behavior:'smooth',block:'center'});},100);}else{v.pause();v.currentTime=0;v.hidden=true;}});
+
+// Audio ambiental y risa de Santa: ambos quedan silenciados durante el video.
+var musica=new Audio('audios/navidad%20web.mp3');
+var risa=new Audio('audios/risa.mp3');
+musica.loop=true;musica.preload='auto';musica.volume=0.55;
+risa.preload='auto';risa.volume=0.85;
+var audioActivo=false,temporizadorRisa=null,videoEnCurso=false;
+function detenerRisa(){if(temporizadorRisa){clearInterval(temporizadorRisa);temporizadorRisa=null;}risa.pause();risa.currentTime=0;}
+function detenerTodoAudio(){audioActivo=false;detenerRisa();musica.pause();musica.currentTime=0;}
+function iniciarRisaProgramada(){
+ detenerRisa();
+ if(!audioActivo||videoEnCurso||document.hidden)return;
+ temporizadorRisa=setInterval(function(){
+  if(!audioActivo||videoEnCurso||document.hidden||musica.paused)return;
+  risa.pause();risa.currentTime=0;
+  var rp=risa.play();if(rp&&rp.catch)rp.catch(function(){});
+ },10000);
+}
+function iniciarMusica(){
+ if(!audioActivo||videoEnCurso||document.hidden)return;
+ var mp=musica.play();
+ if(mp&&mp.catch)mp.catch(function(){});
+ iniciarRisaProgramada();
+}
+function pausarPorVideo(){
+ videoEnCurso=true;detenerRisa();musica.pause();
+}
+function reanudarTrasVideo(){
+ videoEnCurso=false;
+ if(audioActivo&&!document.hidden)iniciarMusica();
+}
+$('principal').addEventListener('play',pausarPorVideo);
+$('principal').addEventListener('pause',function(){if(videoEnCurso)reanudarTrasVideo()});
+$('principal').addEventListener('ended',reanudarTrasVideo);
+$('verVideo').addEventListener('click',function(){var v=$('principal');if(v.hidden){v.hidden=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});setTimeout(function(){v.scrollIntoView({behavior:'smooth',block:'center'});},100);}else{v.pause();v.currentTime=0;v.hidden=true;reanudarTrasVideo();}});
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){detenerRisa();musica.pause();}
+ else if(audioActivo&&!videoEnCurso)iniciarMusica();
+});
+window.addEventListener('pagehide',detenerTodoAudio);
+window.addEventListener('beforeunload',detenerTodoAudio);
+
  $('santa').addEventListener('click',function(){$('modal').classList.add('open')});$('cerrar').addEventListener('click',function(){$('modal').classList.remove('open')});
 $('modal').addEventListener('click',function(e){if(e.target===$('modal'))$('modal').classList.remove('open')});
 var end=new Date('2026-12-24T00:00:00-06:00').getTime();
@@ -351,6 +392,8 @@ var timer=null;
 function volver(){if(timer)clearTimeout(timer);$('despedida').classList.remove('active');$('tv').classList.remove('active');$('tv').style.display='none';$('despedida').style.display='none';document.querySelectorAll('.copito').forEach(function(x){x.remove()});window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
 $('volver').addEventListener('click',volver);$('volverNegro').addEventListener('click',volver);
 $('salir').addEventListener('click',function(){
+ detenerTodoAudio();
+ $('principal').pause();
  $('despedida').classList.add('active');
  var emojis=['❄️','🎁','🎄','⭐','⛄','🔔','🎅','🦌','✨'];
  for(var j=0;j<65;j++){var e=document.createElement('span');e.className='copito';e.textContent=emojis[Math.floor(Math.random()*emojis.length)];e.style.cssText='position:absolute;top:-10vh;left:'+(Math.random()*100)+'%;font-size:'+(18+Math.random()*25)+'px;animation:cae '+(3+Math.random()*4)+'s '+(Math.random()*1.5)+'s linear forwards';$('despedida').appendChild(e)}
