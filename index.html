@@ -87,10 +87,18 @@ h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3
 .video-mensaje[hidden]{display:none}
 @media(max-width:600px){.video-mensaje{width:100%;max-height:65vh;border-radius:10px}}
 #placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:#fff1ca;font-size:1.15rem;font-family:'Mountains of Christmas',cursive}
-.contador{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:18px auto 15px;transform:none;transform-origin:top center;position:relative;z-index:2}
- .contador-extra{margin:18px auto 24px;padding:12px 10px 16px;max-width:900px}.contador-extra h2{font-size:clamp(1.5rem,4.5vw,2.35rem);color:#fff1c6;text-shadow:0 0 12px #9bdfff,0 2px 8px #00152b;margin:8px 0 10px}
-.unidad{min-width:76px;padding:10px 12px;border:1px solid #ffe6a0aa;border-radius:12px;background:#06152df2;backdrop-filter:blur(5px);box-shadow:0 5px 16px #0006}
-.unidad strong{display:block;color:#ffe39b;font:700 1.65rem system-ui;font-variant-numeric:tabular-nums}.unidad span{font:600 .64rem system-ui;letter-spacing:.08em;text-transform:uppercase}
+.contador-extra{position:relative;isolation:isolate;overflow:hidden;width:min(94%,620px);box-sizing:border-box;margin:14px auto 18px;padding:13px 12px 15px;border:1px solid #d8f0dc66;border-radius:18px;background:linear-gradient(145deg,#075b3cF2,#063b32F2);box-shadow:0 8px 24px #001b1870}
+.contador-extra:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 0,#ffffff20,transparent 65%)}
+.contador-extra h2{font-size:clamp(1rem,3.5vw,1.35rem);line-height:1.25;color:#fff1c6;text-shadow:0 2px 8px #00152b;margin:0 0 10px}
+.contador{display:flex;justify-content:center;gap:7px;flex-wrap:nowrap;margin:0 auto;position:relative;z-index:2}
+.unidad{flex:1;min-width:0;max-width:105px;padding:8px 4px 7px;border:1px solid #ffe6a077;border-radius:10px;background:#06152dba;box-shadow:0 3px 10px #0004}
+.unidad strong{display:block;color:#ffe39b;font:700 clamp(1.05rem,4vw,1.45rem) system-ui;font-variant-numeric:tabular-nums;line-height:1.2}
+.unidad span{display:block;margin-top:3px;color:#fff;font:600 clamp(.53rem,2vw,.65rem) system-ui;letter-spacing:.04em;text-transform:uppercase}
+.santa-vuelo{position:relative;height:38px;margin:0 auto 5px;overflow:hidden}
+.santa-vuelo span{position:absolute;left:-70px;top:1px;font-size:27px;white-space:nowrap;filter:drop-shadow(0 2px 3px #001)}
+.santa-vuelo span{animation:vueloSanta 12s linear infinite}
+@keyframes vueloSanta{0%{transform:translateX(0) translateY(3px)}45%{transform:translateX(calc(50vw + 120px)) translateY(-5px)}100%{transform:translateX(calc(100vw + 180px)) translateY(2px)}}
+@media(max-width:380px){.contador-extra{padding:11px 8px 12px}.contador{gap:4px}.unidad{padding:7px 2px}}
 #santa{margin:6px auto 15px}
 .pueblo{width:100%;height:clamp(120px,24vh,225px);display:block;margin-top:18px}
 .video-pie{width:100%;height:auto;max-height:min(34vh,240px);object-fit:contain;object-position:center;display:block;margin:0 auto;border-radius:10px;border:1px solid #fff4;background:#020813}
@@ -255,9 +263,13 @@ document.addEventListener('DOMContentLoaded',function(){
  <button class="boton verde" id="verVideo">🎁 Pulsa aquí para ver un mensaje navideño 🎁</button>
   <video class="video-mensaje" id="principal" controls playsinline preload="none" hidden><source src="videos/video%203.mp4" type="video/mp4"></video>
  <section class="contador-extra" aria-label="Cuenta regresiva para Navidad">
-  <h2 class="navidad">La Navidad está cerca. ¡Sigamos el conteo!</h2>
-  <div class="contador">
-   <div class="unidad"><strong id="dias">000</strong><span>Días</span></div><div class="unidad"><strong id="horas">00</strong><span>Horas</span></div><div class="unidad"><strong id="minutos">00</strong><span>Minutos</span></div><div class="unidad"><strong id="segundos">00</strong><span>Segundos</span></div>
+  <h2 class="navidad">¡La Navidad está cada vez más cerca!</h2>
+  <div class="santa-vuelo" aria-hidden="true"><span>🎅🏻🛷🦌</span></div>
+  <div class="contador" aria-live="off">
+   <div class="unidad"><strong id="dias">000</strong><span>Días</span></div>
+   <div class="unidad"><strong id="horas">00</strong><span>Horas</span></div>
+   <div class="unidad"><strong id="minutos">00</strong><span>Minutos</span></div>
+   <div class="unidad"><strong id="segundos">00</strong><span>Segundos</span></div>
   </div>
  </section>
  <button class="boton azul" id="santa">🎅🏠 ¡Descubre qué tan cerca está Santa de tu casa! 🌎🎁</button>
