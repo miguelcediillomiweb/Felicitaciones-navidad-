@@ -500,7 +500,18 @@ var musica=new Audio('audios/navidad%20web.mp3');
 var risa=new Audio('audios/risa.mp3');
 musica.loop=true;musica.preload='auto';musica.volume=0.70;
 risa.preload='auto';risa.volume=0.70;
+// Solicitar la carga desde que se abre la tarjeta para reducir la espera al tocar Encender.
+musica.load();
+risa.load();
 var audioActivo=false,temporizadorRisa=null,videoEnCurso=false;
+// Respaldo para navegadores móviles que no respeten el loop nativo al terminar la pista.
+musica.addEventListener('ended',function(){
+ if(audioActivo&&!videoEnCurso&&!document.hidden){
+  musica.currentTime=0;
+  var reinicio=musica.play();
+  if(reinicio&&reinicio.catch)reinicio.catch(function(){});
+ }
+});
 function detenerRisa(){
  if(temporizadorRisa){clearInterval(temporizadorRisa);temporizadorRisa=null;}
  risa.pause();risa.currentTime=0;
@@ -520,6 +531,7 @@ function iniciarRisaProgramada(){
 }
 function iniciarMusica(){
  if(!audioActivo||videoEnCurso||document.hidden)return;
+ // play() se invoca inmediatamente desde el toque inicial o el fin del video.
  var mp=musica.play();
  if(mp&&mp.catch)mp.catch(function(){});
  iniciarRisaProgramada();
