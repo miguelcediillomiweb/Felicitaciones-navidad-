@@ -98,12 +98,13 @@ h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3
 .boton.verde{background:linear-gradient(135deg,#168653,#075232)}
 .boton.azul{background:linear-gradient(135deg,#2a5da6,#102d64)}
 #verVideo{margin:5px auto 12px}
-.dedicatoria{position:relative;width:min(100%,590px);margin:8px auto 22px;padding:18px 10px 22px;font:400 clamp(1.65rem,5.2vw,2.8rem)/1.55 'Mountains of Christmas',cursive;letter-spacing:.015em;text-align:center;color:#fff;text-shadow:0 0 3px #fff,0 0 9px #fff4d6,0 2px 8px #000;background-image:linear-gradient(to bottom,transparent 18.2%,#777 18.5%,#777 18.9%,transparent 19.2%),linear-gradient(to bottom,transparent 49.2%,#777 49.5%,#777 49.9%,transparent 50.2%),linear-gradient(to bottom,transparent 80.2%,#777 80.5%,#777 80.9%,transparent 81.2%),radial-gradient(circle at 14% 18.5%,#ff4058 0 6px,transparent 8px),radial-gradient(circle at 42% 18.5%,#ffd447 0 6px,transparent 8px),radial-gradient(circle at 76% 18.5%,#36e28a 0 6px,transparent 8px),radial-gradient(circle at 94% 18.5%,#49dfff 0 6px,transparent 8px),radial-gradient(circle at 20% 49.5%,#ff72c9 0 6px,transparent 8px),radial-gradient(circle at 39% 49.5%,#ff4058 0 6px,transparent 8px),radial-gradient(circle at 70% 49.5%,#36e28a 0 6px,transparent 8px),radial-gradient(circle at 88% 49.5%,#49dfff 0 6px,transparent 8px),radial-gradient(circle at 28% 80.5%,#ff72c9 0 6px,transparent 8px),radial-gradient(circle at 55% 80.5%,#ff4058 0 6px,transparent 8px),radial-gradient(circle at 82% 80.5%,#ffd447 0 6px,transparent 8px);background-repeat:no-repeat}
-.dedicatoria .led-letra{position:relative;display:inline-block;color:#fff;text-shadow:0 0 3px #fff,0 0 9px #fff4d6,0 2px 8px #000}
-.dedicatoria .led-letra.espacio{width:.28em}
-@keyframes ledNavidad{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
-@keyframes brilloNevado{0%,100%{filter:brightness(1);transform:translateY(0)}50%{filter:brightness(1.35);transform:translateY(-2px)}}
-@keyframes copoFlotante{0%,100%{transform:translateY(-3px) rotate(0);opacity:.55}50%{transform:translateY(6px) rotate(35deg);opacity:1}}
+.dedicatoria{position:relative;width:min(100%,590px);margin:8px auto 22px;padding:8px 10px 12px;font:400 clamp(1.65rem,5.2vw,2.8rem)/1.55 'Mountains of Christmas',cursive;letter-spacing:.015em;text-align:center;color:#fff;text-shadow:0 0 3px #fff,0 0 9px #fff4d6,0 2px 8px #000}
+.dedicatoria .w{display:inline-block;position:relative;padding:26px 6px 2px;margin:0 .06em;color:#262626;transition:color .5s,text-shadow .5s;background:linear-gradient(#3b3b3b,#3b3b3b) 0 11px/100% 2px no-repeat;vertical-align:baseline}
+.dedicatoria .w::before{content:"";position:absolute;left:50%;top:2px;width:10px;height:15px;margin-left:-5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#333;transition:background .4s,box-shadow .4s}
+.dedicatoria .w.on{color:#fff;text-shadow:0 0 12px var(--c)}
+.dedicatoria .w.on::before{background:var(--c);box-shadow:0 0 14px 5px var(--c)}
+.dedicatoria .w .typed{color:#fff;text-shadow:0 0 5px #fff,0 0 13px #fff4d6,0 2px 8px #000}
+@media(prefers-reduced-motion:reduce){.dedicatoria .w{transition:none}}
 .video-mensaje{width:min(100%,980px);aspect-ratio:16/9;height:auto;max-height:75vh;object-fit:contain;display:block;margin:12px auto 22px;border:2px solid #f4d78b;border-radius:14px;background:#020813;box-shadow:0 15px 40px #0009}
 .video-mensaje[hidden]{display:none}
 @media(max-width:600px){.video-mensaje{width:100%;max-height:65vh;border-radius:10px}}
@@ -435,12 +436,23 @@ var nombre=(params.get('para')||params.get('persona')||'').replace(/\s+/g,' ').t
 var bonito=function(s){return s.replace(/(^|\s)\p{L}/gu,function(m){return m.toUpperCase()})};
 var textoDedicatoria=nombre?'Para '+bonito(nombre)+' y toda tu familia':'Para ti y toda tu familia';
 var coloresDedicatoria=['#ff4058','#ffd447','#36e28a','#49dfff','#ff72c9','#fff0a6'];
-Array.from(textoDedicatoria).forEach(function(ch,i){
- var letra=document.createElement('span');
- letra.className='led-letra'+(ch===' '?' espacio':'');
- if(ch!==' '){letra.textContent=ch;letra.style.setProperty('--led-color',coloresDedicatoria[i%coloresDedicatoria.length]);letra.style.setProperty('--led-delay',(i*.075)+'s');}
- else{letra.textContent=' ';}
- $('dedicatoria').appendChild(letra);
+var palabras=textoDedicatoria.split(' ');
+var letrasPendientes=[];
+palabras.forEach(function(p,i){
+ var palabra=document.createElement('span');
+ palabra.className='w';
+ palabra.style.setProperty('--c',coloresDedicatoria[i%coloresDedicatoria.length]);
+ $('dedicatoria').appendChild(palabra);
+ Array.from(p).forEach(function(ch){
+  var letra=document.createElement('span');
+  letra.className='typed';
+  palabra.appendChild(letra);
+  letrasPendientes.push({el:letra,ch:ch});
+ });
+ if(i<palabras.length-1)$('dedicatoria').appendChild(document.createTextNode(' '));
+});
+letrasPendientes.forEach(function(item,i){
+ setTimeout(function(){item.el.textContent=item.ch;if(i===0||item.el.parentNode.classList.contains('on')){};item.el.parentNode.classList.add('on');},180+i*75);
 });
  if(nombre){$('textoDespedida').textContent='¡Felices fiestas, '+bonito(nombre)+' y toda tu familia! Gracias por compartir esta tarjeta. Que la alegría y la ilusión acompañen su hogar durante todo el año. 🎄❤️'}
 $('credito').textContent=autor==='miguel'?'Creado por Miguel Cedillo, Ruta 5105.':'Creado por profesora Beatriz Ayala y Escuela Rafael Ramírez.';
