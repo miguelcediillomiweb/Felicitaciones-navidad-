@@ -495,19 +495,25 @@ App.encenderArbol=function(alTerminar){
 };
 App.arbol();
 
-// Audio ambiental y risa de Santa: ambos quedan silenciados durante el video.
+// Música ambiental y risa: siguen activas también mientras se consulta el mapa NORAD.
 var musica=new Audio('audios/navidad%20web.mp3');
 var risa=new Audio('audios/risa.mp3');
 musica.loop=true;musica.preload='auto';musica.volume=0.70;
 risa.preload='auto';risa.volume=0.70;
 var audioActivo=false,temporizadorRisa=null,videoEnCurso=false;
-function detenerRisa(){if(temporizadorRisa){clearInterval(temporizadorRisa);temporizadorRisa=null;}risa.pause();risa.currentTime=0;}
-function detenerTodoAudio(){audioActivo=false;detenerRisa();musica.pause();musica.currentTime=0;}
+function detenerRisa(){
+ if(temporizadorRisa){clearInterval(temporizadorRisa);temporizadorRisa=null;}
+ risa.pause();risa.currentTime=0;
+}
+function detenerTodoAudio(){
+ audioActivo=false;detenerRisa();musica.pause();musica.currentTime=0;
+}
 function iniciarRisaProgramada(){
  detenerRisa();
  if(!audioActivo||videoEnCurso||document.hidden)return;
+ // La risa tiene su propio ciclo: no depende del estado interno del reproductor musical.
  temporizadorRisa=setInterval(function(){
-  if(!audioActivo||videoEnCurso||document.hidden||musica.paused)return;
+  if(!audioActivo||videoEnCurso||document.hidden)return;
   risa.pause();risa.currentTime=0;
   var rp=risa.play();if(rp&&rp.catch)rp.catch(function(){});
  },10000);
@@ -518,23 +524,32 @@ function iniciarMusica(){
  if(mp&&mp.catch)mp.catch(function(){});
  iniciarRisaProgramada();
 }
-$('btn').addEventListener('click',function(){audioActivo=true;iniciarMusica();},{once:true});
+$('btn').addEventListener('click',function(){
+ audioActivo=true;
+ iniciarMusica();
+},{once:true});
 function pausarPorVideo(){
- videoEnCurso=true;detenerRisa();musica.pause();
+ videoEnCurso=true;
+ detenerRisa();
+ musica.pause();
 }
 function reanudarTrasVideo(){
  videoEnCurso=false;
  if(!audioActivo||document.hidden)return;
- // Reanudar explícitamente la canción pausada al terminar el video.
- var mp=musica.play();
- if(mp&&mp.catch)mp.catch(function(){});
- iniciarRisaProgramada();
+ iniciarMusica();
 }
 $('principal').addEventListener('play',pausarPorVideo);
-// La pausa manual del reproductor NO reactiva el audio: se mantiene en silencio
-// hasta que el video termina o el usuario cierra el reproductor.
 $('principal').addEventListener('ended',reanudarTrasVideo);
-$('verVideo').addEventListener('click',function(){var v=$('principal');if(v.hidden){v.hidden=false;videoEnCurso=true;detenerRisa();musica.pause();var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});setTimeout(function(){v.scrollIntoView({behavior:'smooth',block:'center'});},100);}else{v.pause();v.currentTime=0;v.hidden=true;reanudarTrasVideo();}});
+$('verVideo').addEventListener('click',function(){
+ var v=$('principal');
+ if(v.hidden){
+  v.hidden=false;videoEnCurso=true;detenerRisa();musica.pause();
+  var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});
+  setTimeout(function(){v.scrollIntoView({behavior:'smooth',block:'center'});},100);
+ }else{
+  v.pause();v.currentTime=0;v.hidden=true;reanudarTrasVideo();
+ }
+});
 document.addEventListener('visibilitychange',function(){
  if(document.hidden){detenerRisa();musica.pause();}
  else if(audioActivo&&!videoEnCurso)iniciarMusica();
