@@ -47,6 +47,23 @@ h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3
 .nombre-led{font-family:'Mountains of Christmas',cursive;color:#fff9df;display:inline-block;padding:0 .08em;animation:led 1.15s steps(2,end) infinite;text-shadow:0 0 4px #fff,0 0 10px #ffe16a,0 0 18px #ffb52e,0 0 26px #ed3557}
 @keyframes led{50%{filter:brightness(1.7);text-shadow:0 0 7px #fff,0 0 17px #fff,0 0 27px #5be9ff,0 0 38px #f43c70}}
 .panel{background:linear-gradient(145deg,#071a30df,#102e42dc);border:1px solid #f6d88d88;border-radius:22px;padding:clamp(14px,3vw,24px);box-shadow:0 14px 38px #0006;backdrop-filter:blur(7px);margin:18px auto}
+
+/* Marco LED multicolor que recorre el contorno de las tarjetas */
+@property --navidad-led-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+.panel,.contador-extra,.unidad{position:relative;isolation:isolate}
+.panel::before,.contador-extra::before,.unidad::before{
+ content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;
+ background:conic-gradient(from var(--navidad-led-angle),transparent 0 38%,#ff4058 48%,#ffd447 58%,#36e28a 68%,#49dfff 78%,#ff72c9 88%,transparent 98%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ mask-composite:exclude;
+ animation:navidadLedRecorre 4s linear infinite;
+ pointer-events:none;
+}
+@keyframes navidadLedRecorre{to{--navidad-led-angle:360deg}}
+@media(prefers-reduced-motion:reduce){.panel::before,.contador-extra::before,.unidad::before{animation:none}}
+
 .intro-panel{max-width:650px}
 .switch-area{display:flex;align-items:center;justify-content:center;gap:clamp(16px,5vw,55px);flex-wrap:wrap}
 .arbol-grande{position:relative;width:clamp(155px,36vw,245px);height:clamp(195px,43vw,285px);flex:none}
