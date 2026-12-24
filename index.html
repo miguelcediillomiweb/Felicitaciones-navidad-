@@ -9,6 +9,9 @@
 :root{--gold:#ffe6a0;--red:#c92743;--green:#126447;--night:#07162e}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:#fff;background:transparent;font-family:'Cormorant Garamond',Georgia,serif;background:transparent;overflow-x:hidden}
 button,input{font:inherit}button{cursor:pointer}
+/* Efecto táctil al presionar botones, tomado del catálogo Peñafiel */
+button:not(.boton-switch){transition:transform .12s ease}
+button:not(.boton-switch):active{transform:scale(.96)}
 #escena{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(180deg,#07152f 0%,#102d50 48%,#527b98 78%,#d8e9ef 100%)}
 :root{--moon-size:clamp(45px,8vw,95px)}
 .luna{position:absolute;right:12%;top:8%;width:var(--moon-size);aspect-ratio:1;border-radius:50%;background:#fff6d7;box-shadow:0 0 30px 12px #fff5c077,0 0 100px #d5eaff66}
