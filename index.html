@@ -437,7 +437,7 @@ window.addEventListener('beforeunload',detenerTodoAudio);
  $('santa').addEventListener('click',function(){$('modal').classList.add('open')});$('cerrar').addEventListener('click',function(){$('modal').classList.remove('open')});
 $('modal').addEventListener('click',function(e){if(e.target===$('modal'))$('modal').classList.remove('open')});
 var end=new Date('2026-12-25T00:00:00-06:00').getTime();
-function countdown(){var t=Math.max(0,end-Date.now()),d=String(Math.ceil(t/86400000)).padStart(3,'0'),h=String(Math.floor(t%86400000/3600000)).padStart(2,'0'),m=String(Math.floor(t%3600000/60000)).padStart(2,'0'),ss=String(Math.floor(t%60000/1000)).padStart(2,'0');[['dias',d],['horas',h],['minutos',m],['segundos',ss]].forEach(function(a){$(a[0]).textContent=a[1]})}
+function countdown(){var t=Math.max(0,end-Date.now()),d=String(Math.floor(t/86400000)).padStart(3,'0'),h=String(Math.floor(t%86400000/3600000)).padStart(2,'0'),m=String(Math.floor(t%3600000/60000)).padStart(2,'0'),ss=String(Math.floor(t%60000/1000)).padStart(2,'0');[['dias',d],['horas',h],['minutos',m],['segundos',ss]].forEach(function(a){$(a[0]).textContent=a[1]})}
 countdown();setInterval(countdown,1000);
 var form=$('form'),input=$('nombre'),wa=$('whatsapp');
 $('mostrarCompartir').addEventListener('click',function(){form.classList.toggle('visible');if(form.classList.contains('visible'))input.focus()});
