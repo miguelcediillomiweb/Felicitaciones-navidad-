@@ -78,12 +78,10 @@ h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3
 .boton.verde{background:linear-gradient(135deg,#168653,#075232)}
 .boton.azul{background:linear-gradient(135deg,#2a5da6,#102d64)}
 #verVideo{margin:5px auto 12px}
-.dedicatoria{position:relative;width:fit-content;max-width:100%;margin:8px auto 22px;padding:8px 12px 13px;font:700 clamp(1.65rem,5.2vw,2.8rem)/1.2 'Mountains of Christmas',cursive;letter-spacing:.025em;text-align:center}
-.dedicatoria .led-letra{position:relative;display:inline-block;color:var(--led-color);text-shadow:0 0 3px #fff,0 0 7px var(--led-color),0 0 15px var(--led-color),0 0 25px var(--led-color),0 3px 8px #00152b;animation:ledNavidad 1.7s ease-in-out infinite;animation-delay:var(--led-delay)}
+.dedicatoria{position:relative;width:min(100%,590px);margin:8px auto 22px;padding:18px 10px 22px;font:400 clamp(1.65rem,5.2vw,2.8rem)/1.55 'Mountains of Christmas',cursive;letter-spacing:.015em;text-align:center;color:#fff;text-shadow:0 0 3px #fff,0 0 9px #fff4d6,0 2px 8px #000;background-image:linear-gradient(to bottom,transparent 18.2%,#777 18.5%,#777 18.9%,transparent 19.2%),linear-gradient(to bottom,transparent 49.2%,#777 49.5%,#777 49.9%,transparent 50.2%),linear-gradient(to bottom,transparent 80.2%,#777 80.5%,#777 80.9%,transparent 81.2%),radial-gradient(circle at 14% 18.5%,#ff4058 0 6px,transparent 8px),radial-gradient(circle at 42% 18.5%,#ffd447 0 6px,transparent 8px),radial-gradient(circle at 76% 18.5%,#36e28a 0 6px,transparent 8px),radial-gradient(circle at 94% 18.5%,#49dfff 0 6px,transparent 8px),radial-gradient(circle at 20% 49.5%,#ff72c9 0 6px,transparent 8px),radial-gradient(circle at 39% 49.5%,#ff4058 0 6px,transparent 8px),radial-gradient(circle at 70% 49.5%,#36e28a 0 6px,transparent 8px),radial-gradient(circle at 88% 49.5%,#49dfff 0 6px,transparent 8px),radial-gradient(circle at 28% 80.5%,#ff72c9 0 6px,transparent 8px),radial-gradient(circle at 55% 80.5%,#ff4058 0 6px,transparent 8px),radial-gradient(circle at 82% 80.5%,#ffd447 0 6px,transparent 8px);background-repeat:no-repeat}
+.dedicatoria .led-letra{position:relative;display:inline-block;color:#fff;text-shadow:0 0 3px #fff,0 0 9px #fff4d6,0 2px 8px #000}
 .dedicatoria .led-letra.espacio{width:.28em}
-.dedicatoria:before,.dedicatoria:after{content:'✦';position:absolute;color:#fff6c9;font-family:system-ui;text-shadow:0 0 8px #fff,0 0 16px #ffd447;animation:copoFlotante 3.2s ease-in-out infinite}
-.dedicatoria:before{left:0;top:-8px;font-size:.7em}.dedicatoria:after{right:0;bottom:0;font-size:.55em;animation-delay:1.4s}
-@keyframes ledNavidad{0%,100%{filter:brightness(1);transform:translateY(0)}50%{filter:brightness(1.65);text-shadow:0 0 5px #fff,0 0 12px #fff,0 0 22px var(--led-color),0 0 34px var(--led-color),0 3px 8px #00152b}}
+@keyframes ledNavidad{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
 @keyframes brilloNevado{0%,100%{filter:brightness(1);transform:translateY(0)}50%{filter:brightness(1.35);transform:translateY(-2px)}}
 @keyframes copoFlotante{0%,100%{transform:translateY(-3px) rotate(0);opacity:.55}50%{transform:translateY(6px) rotate(35deg);opacity:1}}
 .video-mensaje{width:min(100%,980px);aspect-ratio:16/9;height:auto;max-height:75vh;object-fit:contain;display:block;margin:12px auto 22px;border:2px solid #f4d78b;border-radius:14px;background:#020813;box-shadow:0 15px 40px #0009}
@@ -301,7 +299,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 <main id="paginaPrincipal">
  <h1 id="tituloNavidad" class="titulo-led" aria-label="Feliz Navidad y feliz Año Nuevo 2027"></h1>
-  <p id="dedicatoria" class="dedicatoria">Para ti y toda tu familia</p>
+  <p id="dedicatoria" class="dedicatoria"></p>
 
 
  <button class="boton verde" id="verVideo"><span class="emoji-vivo">🎁</span><span class="texto-boton">Pulsa aquí para ver un mensaje navideño</span></button>
@@ -358,7 +356,7 @@ Array.from(textoDedicatoria).forEach(function(ch,i){
  var letra=document.createElement('span');
  letra.className='led-letra'+(ch===' '?' espacio':'');
  if(ch!==' '){letra.textContent=ch;letra.style.setProperty('--led-color',coloresDedicatoria[i%coloresDedicatoria.length]);letra.style.setProperty('--led-delay',(i*.075)+'s');}
- else{letra.textContent='\\u00a0';}
+ else{letra.textContent=' ';}
  $('dedicatoria').appendChild(letra);
 });
  if(nombre){$('textoDespedida').textContent='¡Felices fiestas, '+bonito(nombre)+' y toda tu familia! Gracias por compartir esta tarjeta. Que la alegría y la ilusión acompañen su hogar durante todo el año. 🎄❤️'}
