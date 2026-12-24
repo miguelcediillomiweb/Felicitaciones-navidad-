@@ -130,7 +130,7 @@ h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;color:#fff1c6;text-shadow:0 3
 .form input{width:100%;padding:13px;border-radius:11px;border:1px solid #fff8;background:#ffffff13;color:white;font-size:1rem}.form input::placeholder{color:#d1d9e4}
 .acciones{display:grid;grid-template-columns:1fr;gap:9px;margin-top:10px}.acciones a,.acciones button{display:flex;align-items:center;justify-content:center;min-height:45px;border:0;border-radius:11px;padding:10px;background:#168653;color:#fff;font-weight:bold;text-decoration:none}.acciones button{background:#284e87}
 #estado{min-height:1.2em;color:#ffe6a8;font-size:.95rem}
-.creditos{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;gap:1px;text-align:center;padding:6px 10px calc(7px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#07152fef,#020914f7);border-top:1px solid #ffe6a066;backdrop-filter:blur(9px);color:#fff;font-size:clamp(.76rem,2.8vw,.98rem);line-height:1.22;text-shadow:0 1px 5px #000;font-weight:700}.creditos div:first-child{font-family:'Mountains of Christmas',cursive;font-size:clamp(1rem,3.5vw,1.25rem);color:#ffe6a8}.creditos div:nth-child(2){color:#b9f0d2}.creditos div:nth-child(3){color:#f4f7ff}.creditos{position:fixed;isolation:isolate;overflow:hidden}.creditos .fuegos-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}.creditos>div{position:relative;z-index:1}
+.creditos{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;gap:1px;text-align:center;padding:6px 10px calc(7px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#07152fef,#020914f7);border-top:1px solid #ffe6a066;backdrop-filter:blur(9px);color:#fff;font-size:clamp(.76rem,2.8vw,.98rem);line-height:1.22;text-shadow:0 1px 5px #000;font-weight:700}.creditos div:first-child{font-family:'Mountains of Christmas',cursive;font-size:clamp(1rem,3.5vw,1.25rem);color:#ffe6a8}.creditos div:nth-child(2){color:#b9f0d2}.creditos div:nth-child(3){color:#f4f7ff}
 .salir-area{text-align:center;padding:0 12px 30px}.salir-area p{margin:8px;color:#fff1d3}
 body.modal-open{overflow:hidden;touch-action:none}
 .modal{position:fixed;inset:0;z-index:40;background:#020817d9;display:none;place-items:center;padding:8px}
@@ -427,7 +427,7 @@ document.addEventListener('DOMContentLoaded',function(){
    <p id="estado" aria-live="polite"></p>
   </div>
  </section>
- <footer class="creditos"><div>Hecho con todo el 💓</div><canvas class="fuegos-canvas" id="fuegosCopyright" aria-hidden="true"></canvas><div>Te deseamos felices fiestas 🎄✨🎅</div><div id="credito">Creado por Dany Anely</div></footer>
+ <footer class="creditos"><div>Hecho con todo el 💓</div><div>Te deseamos felices fiestas 🎄✨🎅🎆🎇</div><div id="credito">Creado por Dany Anely</div></footer>
  <section class="salir-area"><button class="boton" id="salir">🎄 Terminar visita</button></section>
 </main>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Recorrido de Santa Claus"><div class="modal-box"><div class="modal-top"><span>🎅 Recorrido de Santa Claus</span><div class="modal-cerrar-grupo"><p class="modal-cerrar-ayuda">Si quieres dejar de ver dónde va Santa, presiona «Cerrar».</p><button class="close" id="cerrar" aria-label="Cerrar">Cerrar</button></div></div><iframe class="mapa" src="https://www.noradsanta.org/embed.html" title="Mapa del recorrido de Santa Claus de NORAD" allowfullscreen loading="lazy"></iframe></div></div>
@@ -595,15 +595,6 @@ $('salir').addEventListener('click',function(){
  for(var j=0;j<65;j++){var e=document.createElement('span');e.className='copito';e.textContent=emojis[Math.floor(Math.random()*emojis.length)];e.style.cssText='position:absolute;top:-10vh;left:'+(Math.random()*100)+'%;font-size:'+(18+Math.random()*25)+'px;animation:cae '+(3+Math.random()*4)+'s '+(Math.random()*1.5)+'s linear forwards';$('despedida').appendChild(e)}
  timer=setTimeout(function(){$('despedida').classList.remove('active');$('despedida').style.display='none';$('tv').style.display='flex';$('tv').classList.add('active')},6500);
 });
-var fuegosCanvas=$('fuegosCopyright'),fctx=fuegosCanvas.getContext('2d'),fw=0,fh=0,particulas=[],cohetes=[];
-function ajustarFuegos(){var rect=fuegosCanvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);fw=rect.width;fh=rect.height;fuegosCanvas.width=Math.max(1,Math.round(fw*dpr));fuegosCanvas.height=Math.max(1,Math.round(fh*dpr));fctx.setTransform(dpr,0,0,dpr,0,0)}
-function lanzarFuego(){var x=12+Math.random()*Math.max(1,fw-24),y=fh*(.22+Math.random()*.34);cohetes.push({x:x,y:fh+2,tx:x,ty:y,v:2.2+Math.random()*1.1,color:['#ffcf4a','#ff5577','#65eaff','#9dff83','#d69aff'][Math.floor(Math.random()*5)]})}
-function explotar(r){for(var k=0;k<30;k++){var a=Math.PI*2*k/30+Math.random()*.12,vel:0;var speed=0.65+Math.random()*1.55;particulas.push({x:r.tx,y:r.ty,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:38+Math.random()*22,max:60,color:r.color,size:1+Math.random()*1.25})}}
-function animarFuegos(){fctx.clearRect(0,0,fw,fh);
-cohetes.forEach(function(r,i){r.y-=r.v;if(r.y<=r.ty){explotar(r);cohetes.splice(i,1);return}fctx.fillStyle=r.color;fctx.globalAlpha=.95;fctx.beginPath();fctx.arc(r.x,r.y,1.7,0,Math.PI*2);fctx.fill()});
-particulas.forEach(function(p,i){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.985;p.vy*=.985;p.life--;fctx.globalAlpha=Math.max(0,p.life/p.max);fctx.fillStyle=p.color;fctx.beginPath();fctx.arc(p.x,p.y,p.size,0,Math.PI*2);fctx.fill();if(p.life<=0)particulas.splice(i,1)});
-fctx.globalAlpha=1;requestAnimationFrame(animarFuegos)}
-ajustarFuegos();addEventListener('resize',ajustarFuegos);setInterval(lanzarFuego,1250);setTimeout(lanzarFuego,300);animarFuegos();
 var canvas=$('nieve'),ctx=canvas.getContext('2d'),flakes=[],w=0,h=0;
 function resize(){var dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);flakes=Array.from({length:Math.min(130,Math.floor(w/5))},function(){return{x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.6,s:Math.random()*.75+.3,drift:Math.random()*.5-.25}})}
 addEventListener('resize',resize);resize();
