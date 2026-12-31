@@ -17,7 +17,7 @@ body{min-height:100svh;overflow-x:hidden;overflow-y:auto;background:#101010;colo
 #jsi-fireworks-container canvas{position:absolute;inset:0;width:100%;height:100%}
 main{position:relative;z-index:1;min-height:100svh;width:min(100% - 28px,850px);margin:auto;padding:clamp(34px,8vh,85px) 0 110px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .sobrelinea{font-size:.78rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#f4d58a;text-shadow:0 0 18px #f4d58a66}
-h1{font:800 clamp(2.7rem,9vw,6.3rem)/1.02 'Playfair Display',serif;letter-spacing:-.04em;margin:18px 0 12px;color:#fff2c9;text-shadow:0 3px 25px #ffcf6c55,0 0 55px #fff2c922}
+.saludo{max-width:720px;margin:0 auto 20px;color:#f7e6bc;font:600 clamp(1.15rem,3.5vw,1.65rem)/1.55 'Playfair Display',serif;text-shadow:0 2px 15px #000,0 0 22px #d6ad5b55}.saludo .destacado{color:#ffe39a}.video-principal{width:min(100%,760px);margin:12px auto 28px;padding:8px;border:1px solid #f5d88b99;border-radius:22px;background:linear-gradient(135deg,#f6d88b55,#fff2c922);box-shadow:0 15px 55px #000b,0 0 34px #f6d78b22}.video-principal video{display:block;width:100%;max-height:68vh;aspect-ratio:16/9;object-fit:contain;background:#050505;border-radius:15px}.brillos{display:inline-block;animation:brillo 1.6s ease-in-out infinite alternate}@keyframes brillo{from{filter:drop-shadow(0 0 2px #ffe39a);transform:scale(1)}to{filter:drop-shadow(0 0 9px #ffe39a);transform:scale(1.12)}}h1{font:800 clamp(2.7rem,9vw,6.3rem)/1.02 'Playfair Display',serif;letter-spacing:-.04em;margin:18px 0 12px;color:#fff2c9;text-shadow:0 3px 25px #ffcf6c55,0 0 55px #fff2c922}
 .sub{max-width:610px;margin:0 auto;color:#e8e8e8;font-size:clamp(1rem,3vw,1.2rem);line-height:1.65;text-shadow:0 2px 8px #000}
 .reloj{width:min(100%,680px);margin:clamp(28px,6vh,55px) auto 20px;padding:clamp(22px,5vw,38px) 16px;border:1px solid #f5d88b88;border-radius:24px;background:linear-gradient(145deg,#161616eF,#24201beF);box-shadow:0 15px 55px #000b,0 0 35px #f6d78b16;backdrop-filter:blur(8px)}
 .reloj h2{margin:0 0 10px;color:var(--oro);font:700 clamp(1.5rem,5vw,2.4rem)/1.2 'Playfair Display',serif;text-shadow:0 0 18px #f5d88b55}
@@ -46,7 +46,7 @@ footer{position:relative;z-index:2;text-align:center;padding:12px 10px calc(12px
 <main>
   <div class="sobrelinea">Una nueva historia comienza</div>
   <h1>¡Feliz Año Nuevo<br>2027!</h1>
-  <p class="sub">Que el año que comienza llegue cargado de esperanza, salud, amor y nuevas oportunidades para ti y toda tu familia.</p>
+  <p class="saludo" id="saludo">Falta poco para este Año Nuevo 2027. Mis mejores deseos para ti, <span class="destacado" id="nombreDestinatario">y toda tu familia</span>. <span class="brillos">✨🥂🎆</span></p>\n  <div class="video-principal"><video autoplay muted loop playsinline preload="metadata" controls aria-label="Video de felicitación de Año Nuevo 2027"><source src="videos/fin%20de%20.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></div>
   <section class="reloj" aria-label="Cuenta regresiva para Año Nuevo">
     <h2>Feliz Año Nuevo 2027</h2>
     <p class="aviso">Ya falta poco</p>
@@ -70,7 +70,7 @@ footer{position:relative;z-index:2;text-align:center;padding:12px 10px calc(12px
     </div>
   </section>
 </main>
-<footer>Que el 2027 nos regale 365 nuevas razones para sonreír.</footer>
+<footer>© Maestra Bety Ayala</footer>
 <script>
 (function(){
 'use strict';
@@ -97,7 +97,7 @@ function link(){
 }
 input.addEventListener('input',function(){var l=link();if(l)wa.href=l});
 wa.addEventListener('click',function(e){var l=link();if(!l){e.preventDefault();$('estado').textContent='Escribe el nombre antes de enviar.';input.focus()}else wa.href=l});
-if(nombre){$('estado').textContent='Felicitación preparada para '+nombre+'.'}
+if(nombre){$('estado').textContent='Felicitación preparada para '+nombre+'.';$('nombreDestinatario').textContent=nombre+' y toda tu familia';input.value=nombre}else{$('nombreDestinatario').textContent='ti y toda tu familia'}
 /* Fuegos artificiales a pantalla completa: cuatro cohetes simultáneos dibujan 2-0-2-7. */
 var canvas=$('fuegos'),ctx=canvas.getContext('2d'),W=innerWidth,H=innerHeight,dpr=1,stars=[],rockets=[],particles=[],wordPoints=[];
 function resize(){
