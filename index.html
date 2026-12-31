@@ -162,6 +162,7 @@ musica.src='audios/Los%20Socios%20Del%20Ritmo_%20Samo%20-%20El%20A%C3%B1o%20Viej
 musica.preload='auto';musica.volume=0.3;
 document.body.appendChild(musica);
 function detenerMusica(){musica.pause();musica.currentTime=0}
+window.addEventListener('detener-musica-final',detenerMusica);
 window.addEventListener('pagehide',detenerMusica);
 window.addEventListener('beforeunload',detenerMusica);
 document.addEventListener('visibilitychange',function(){if(document.hidden)detenerMusica()});
@@ -306,6 +307,7 @@ p{font:400 1.8rem/1.35 'Great Vibes',cursive;margin-top:14px}
       show.classList.add("apagando");
       relojes.push(setTimeout(() => {
         cerrar();
+        window.dispatchEvent(new Event("detener-musica-final"));
         document.body.classList.add("cerrado");
         document.body.style.background = "#000";
         const negro = document.createElement("div");
