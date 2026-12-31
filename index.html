@@ -159,7 +159,7 @@ addEventListener('resize',function(){W=innerWidth;H=innerHeight;[fx,tx].forEach(
 var $=function(id){return document.getElementById(id)},nums=document.querySelectorAll('.anio span'),n=0;
 var musica=document.createElement('audio');
 musica.src='audios/Los%20Socios%20Del%20Ritmo_%20Samo%20-%20El%20A%C3%B1o%20Viejo(MP3_160K).mp3';
-musica.preload='auto';musica.volume=0.6;
+musica.preload='auto';musica.volume=0.3;
 document.body.appendChild(musica);
 function detenerMusica(){musica.pause();musica.currentTime=0}
 window.addEventListener('pagehide',detenerMusica);
@@ -304,7 +304,15 @@ p{font:400 1.8rem/1.35 'Great Vibes',cursive;margin-top:14px}
 <p>¡Con mis mejores deseos! 🥂✨</p>`;
     relojes.push(setTimeout(() => {
       show.classList.add("apagando");
-      relojes.push(setTimeout(cerrar, 1400));
+      relojes.push(setTimeout(() => {
+        cerrar();
+        document.body.classList.add("cerrado");
+        document.body.style.background = "#000";
+        const negro = document.createElement("div");
+        negro.id = "pantalla-final-negra";
+        negro.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#000;opacity:1;pointer-events:all";
+        document.body.appendChild(negro);
+      }, 1400));
     }, 20000));
     let tandas = 0;
     const tanda = () => {
