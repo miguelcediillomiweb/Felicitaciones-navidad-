@@ -58,15 +58,15 @@ footer{position:relative;z-index:2;text-align:center;padding:12px 10px calc(12px
 </style>
 </head>
 <body>\n<section id="introVelas" aria-label="Enciende las cuatro velas para recibir el 2027">
-<h2>Enciende la luz del Año Nuevo</h2>
-<p>Presiona cada vela y descubre el número que iluminará este nuevo comienzo.</p>
+<h2>Año Nuevo ✨</h2>
+<p>Enciende cada vela</p>
 <div class="filaVelas">
 <button class="velita" type="button" aria-label="Encender primera vela"><span class="llama"></span><span class="digitoVela">2</span></button>
 <button class="velita" type="button" aria-label="Encender segunda vela"><span class="llama"></span><span class="digitoVela">0</span></button>
 <button class="velita" type="button" aria-label="Encender tercera vela"><span class="llama"></span><span class="digitoVela">2</span></button>
 <button class="velita" type="button" aria-label="Encender cuarta vela"><span class="llama"></span><span class="digitoVela">7</span></button>
 </div>
-<p id="mensajeVelas">Una por una… deja que la luz anuncie el 2027. 🕯️</p>
+<p id="mensajeVelas">Enciende las cuatro velas para recibir el 2027. 🕯️</p>
 <button id="entrar2027" type="button">✨ La magia ha comenzado ✨</button>
 </section>
 
@@ -107,7 +107,7 @@ var introVelas=$('introVelas'),velas=Array.prototype.slice.call(document.querySe
 velas.forEach(function(v){v.addEventListener('click',function(){if(v.classList.contains('encendida'))return;v.classList.add('encendida');encendidas++;$('mensajeVelas').textContent=encendidas<4?'¡Una luz más para recibir el 2027! ✨':'¡Las cuatro luces forman el 2027! 🎉';if(encendidas===4)$('entrar2027').classList.add('visible')})});
 $('entrar2027').addEventListener('click',function(){introVelas.classList.add('oculto');document.body.style.overflowY='auto';});
 
-var destino=new Date(2026,11,31,23,59,59,0).getTime();
+var destino=new Date(2027,0,1,0,0,0,0).getTime();
 function dos(n){return String(n).padStart(2,'0')}
 function reloj(){
  var restante=Math.max(0,destino-Date.now()),s=Math.floor(restante/1000);
