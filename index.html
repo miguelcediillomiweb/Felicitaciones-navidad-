@@ -157,6 +157,15 @@ addEventListener('resize',function(){W=innerWidth;H=innerHeight;[fx,tx].forEach(
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id)},nums=document.querySelectorAll('.anio span'),n=0;
+var musica=document.createElement('audio');
+musica.src='audios/Los%20Socios%20Del%20Ritmo_%20Samo%20-%20El%20A%C3%B1o%20Viejo(MP3_160K).mp3';
+musica.preload='auto';musica.volume=0.6;
+document.body.appendChild(musica);
+function detenerMusica(){musica.pause();musica.currentTime=0}
+window.addEventListener('pagehide',detenerMusica);
+window.addEventListener('beforeunload',detenerMusica);
+document.addEventListener('visibilitychange',function(){if(document.hidden)detenerMusica()});
+
 document.body.style.overflow='hidden';
 for(var i=0;i<4;i++){
   var v=document.createElement('button');
@@ -165,7 +174,7 @@ for(var i=0;i<4;i++){
   v.onclick=function(){
     if(this.classList.contains('on'))return;
     this.classList.add('on');nums[n].textContent='2027'[n];
-    if(++n===4){$('aviso').textContent='';setTimeout(entrarWeb,650)}
+    if(++n===4){$('aviso').textContent='';musica.currentTime=0;musica.play().catch(function(){});setTimeout(entrarWeb,650)}
   };
   document.querySelector('.velas').appendChild(v);
 }
@@ -191,6 +200,7 @@ $('whatsapp').onclick=function(e){
   if(!nom||!yo){e.preventDefault();$('estado').textContent='Escribe tu nombre y el de la persona.';return}
   var u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('para',nom);u.searchParams.set('de',yo);
   this.href='https://wa.me/?text='+encodeURIComponent('Te deseo felices fiestas en este nuevo comienzo de año 2027. De parte de '+yo+' y familia.\n'+u);
+  detenerMusica();
 };
 // Fuegos: cuatro cohetes que forman 2-0-2-7
 var cv=$('fuegos'),c=cv.getContext('2d'),W,H,cohetes=[],chispas=[];
