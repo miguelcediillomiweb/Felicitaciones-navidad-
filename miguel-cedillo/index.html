@@ -69,7 +69,7 @@ body.cerrado main,body.cerrado footer{visibility:hidden}
   <h1>¡Feliz Año 2027!</h1>
   <p class="saludo">Son mis mejores deseos para <span id="destinatario">ti</span> y familia ✨</p>
   <p class="saludo" id="firma" hidden></p>
-  <video autoplay muted loop playsinline controls preload="metadata"><source src="videos/2027.mp4" type="video/mp4"></video>
+  <video autoplay muted loop playsinline controls preload="metadata"><source src="../videos/2027.mp4" type="video/mp4"></video>
   <section class="caja" id="cuenta">
     <h2>Feliz Año Nuevo 2027</h2>
     <div class="tiempo">
@@ -158,7 +158,7 @@ addEventListener('resize',function(){W=innerWidth;H=innerHeight;[fx,tx].forEach(
 'use strict';
 var $=function(id){return document.getElementById(id)},nums=document.querySelectorAll('.anio span'),n=0;
 var musica=document.createElement('audio');
-musica.src='audios/Los%20Socios%20Del%20Ritmo_%20Samo%20-%20El%20A%C3%B1o%20Viejo(MP3_160K).mp3';
+musica.src='../audios/Los%20Socios%20Del%20Ritmo_%20Samo%20-%20El%20A%C3%B1o%20Viejo(MP3_160K).mp3';
 musica.preload='auto';musica.volume=0.3;
 document.body.appendChild(musica);
 function detenerMusica(){musica.pause();musica.currentTime=0}
